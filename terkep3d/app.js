@@ -1381,7 +1381,7 @@ function archHalmaz(e) {
   if (nevek.length) epuletek.forEach((p, gid) => {
     if (!p || p.hid || !p.tervezo || halmaz.has(gid)) return;
     const tv = archFoldC(p.tervezo);
-    if (nevek.some(n => tv.includes(n))) halmaz.add(gid);
+    if (nevek.some(n => tv.includes(n)) && !(e.ev_tol && p.ev && p.ev < e.ev_tol)) halmaz.add(gid);   // ev_tol: same-name architects from earlier decades are left out
   });
   const zk = archZonak(e);
   zk.forEach(z => z.gids.forEach(g => halmaz.add(g)));
