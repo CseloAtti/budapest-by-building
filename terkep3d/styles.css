@@ -9,12 +9,12 @@ html, body { margin: 0; height: 100%; background: var(--sky); color: var(--ink);
 button { font: inherit; color: inherit; }
 #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 
-.brand { position: fixed; left: var(--gutter); top: var(--gutter); width: 290px; pointer-events: none; }
+.brand { position: fixed; left: var(--gutter); top: var(--gutter); width: 330px; pointer-events: none; }
 .brand h1 { margin: 0; line-height: 0; }
 .brand h1 img { display: block; width: 100%; height: auto; }   /* the cropped SVG is the same official logo, just without the empty frame around it: it fills the panel's full width */
 .brand p { margin: 16px 0 0; color: var(--muted); font-size: 13px; line-height: 1.35; }
 
-.panel { position: fixed; left: var(--gutter); top: calc(var(--gutter) + 140px); width: 290px; max-height: calc(100vh - var(--gutter) - 140px - 150px);
+.panel { position: fixed; left: var(--gutter); top: calc(var(--gutter) + 140px); width: 330px; max-height: calc(100vh - var(--gutter) - 140px - 150px);
   display: flex; flex-direction: column; background: rgba(255,255,255,.94); border-radius: 14px; padding: 12px 14px;
   box-shadow: 0 2px 10px rgba(0,0,0,.18); font-size: 13px; }
 .nez, .pill { display: inline-flex; background: #fff; border-radius: 999px; padding: 3px; box-shadow: 0 0 0 1px var(--rule); }
@@ -467,3 +467,9 @@ button { font: inherit; color: inherit; }
 .javaslat-gombok button { cursor: pointer; border: 1px solid var(--rule); background: #fff; border-radius: 999px; padding: 7px 18px; font: inherit; font-weight: 600; }
 .javaslat-gombok .javaslat-kuld { background: #1d6fa5; border-color: #1d6fa5; color: #fff; }
 .javaslat-gombok button:disabled { opacity: .55; cursor: default; }
+.kartya section.emlektabla figure { margin: 0 0 12px; }
+.kartya section.emlektabla img { display: block; width: 100%; max-width: 360px; height: auto; border-radius: 4px; background: #eee; }
+.kartya section.emlektabla figcaption { margin-top: 4px; line-height: 1.35; }
+.kartya section.emlektabla details summary { cursor: pointer; margin: 4px 0 8px; }
+/* seven tabs: if the active label still does not fit (narrow screens), the tab row wraps instead of cutting the label */
+.nez { flex-wrap: wrap; border-radius: 18px; }

@@ -25,13 +25,14 @@ const [config, epuletek] = await Promise.all([
   fetch(`${DATA}/epuletek.json`).then(r => r.json()),
 ]);
 const periods = config.periods;
+let hrNevek = null, hrAktiv = null, hrKesz = false, hrBetoltes = null;   // Famous people tab
 let epNevek = null, epAktiv = null, epKesz = false, epBetoltes = null, epKizart = new Set(), epDijak = { ybl: {}, prima: {}, nivo: {} };   // Architects tab
 let archSzuro = null, archKiv = null, archAdat = null, archGidek = null;   // architect search: set of highlighted building gids and the selected architect
 
 // ---------- Language (Hungarian / English) ----------
 const SZOVEG = {
   hu: {
-    cim: 'Budapest, épületenként', varos: 'Budapest', forras_sor: 'Domborzat: NASA SRTM · Adatok: OpenStreetMap', oldal_cim: 'Budapest épületeinek kora, interaktív 3D térkép', alcim: 'Minden ma álló épület kor és alapinformációk szerint rendezve.', about_gomb: 'Névjegy', vedett_leiras: 'Nagyjából minden {n}. épület védett az Országos Építésügyi Nyilvántartás és a kerületi szabályozások szerint.', vedett_muemlek: 'Műemlék', vedett_helyi: 'Helyi védett', vedett_ossz: 'Összesen', about_cim: 'Budapest épületei projekt', about_szoveg: 'A szöveg hamarosan.', about_alap: 'A felület alapja az Amszterdam, épületenként projekt (Alex Barakov, MIT licenc). Adatok: OpenStreetMap, E-Örökség, Wikipédia, Wikimedia Commons; domborzat: NASA SRTM.', nez_period: 'Korok', nez_layers: 'Rétegek', nez_vedett: 'Védett', nez_magassag: 'Magasság', nez_lakotelep: 'Lakótelepek', nez_arch: 'Stílusok', nez_epitesz: 'Építészek', reteg_lakotelep: 'Lakótelepek', lakotelep_leiras: '{e} lakótelep, összesen {n} épület.', ep_ker: 'Keresés az építészek között', dij_ybl: 'Ybl Miklós-díj', dij_prima: 'Prima Primissima díj', dij_nivo: 'Budapest Építészeti Nívódíja', dij_cimke: 'Díjak', ep_sorrend: 'Sorrend', ep_s_abc: 'ABC', ep_s_tobb: 'Legtöbb épület elöl', ep_s_kevesebb: 'Legkevesebb épület elöl', ep_korszak: 'Korszak', ep_minden_kor: 'Minden korszak', ep_nincs_kor: 'Nincs korszakba sorolva', ep_min1: 'Legalább', ep_min2: 'épület', ep_szam: 'építész', ep_becsult: '(becsült: a házak építési éve alapján)', arch_galeria: 'Képgaléria', arch_epulet: 'épület a térképen', arch_wiki_hiba: 'A Wikipédia-adatlap most nem érhető el.', arch_ures: 'Nincs adat.', legend_cim: 'Építés ideje', reteg_magassag: 'Magasság (szintek száma)', mod_korszak: 'Korszak', mod_szint: 'Szintek', szint_kicsi: '1 szint', szint_nagy: '40 szint',
+    cim: 'Budapest, épületenként', varos: 'Budapest', forras_sor: 'Domborzat: NASA SRTM · Adatok: OpenStreetMap', oldal_cim: 'Budapest épületeinek kora, interaktív 3D térkép', alcim: 'Minden ma álló épület kor és alapinformációk szerint rendezve.', about_gomb: 'Névjegy', vedett_leiras: 'Nagyjából minden {n}. épület védett az Országos Építésügyi Nyilvántartás és a kerületi szabályozások szerint.', vedett_muemlek: 'Műemlék', vedett_helyi: 'Helyi védett', vedett_ossz: 'Összesen', about_cim: 'Budapest épületei projekt', about_szoveg: 'A szöveg hamarosan.', about_alap: 'A felület alapja az Amszterdam, épületenként projekt (Alex Barakov, MIT licenc). Adatok: OpenStreetMap, E-Örökség, Wikipédia, Wikimedia Commons; domborzat: NASA SRTM.', nez_period: 'Korok', nez_layers: 'Rétegek', nez_vedett: 'Védett', nez_magassag: 'Magasság', nez_lakotelep: 'Lakótelepek', nez_arch: 'Stílusok', nez_epitesz: 'Építészek', nez_hiresek: 'Híres emberek', hr_ker: 'Keresés a híres emberek között (név, foglalkozás)', hr_s_tobb: 'Legtöbb tábla elöl', hr_s_szul: 'Születési év szerint', hr_korszak: 'Halálának korszaka', hr_szam: 'ember', hr_tabla: 'tábla', reteg_lakotelep: 'Lakótelepek', lakotelep_leiras: '{e} lakótelep, összesen {n} épület.', ep_ker: 'Keresés az építészek között', dij_ybl: 'Ybl Miklós-díj', dij_prima: 'Prima Primissima díj', dij_nivo: 'Budapest Építészeti Nívódíja', dij_cimke: 'Díjak', ep_sorrend: 'Sorrend', ep_s_abc: 'ABC', ep_s_tobb: 'Legtöbb épület elöl', ep_s_kevesebb: 'Legkevesebb épület elöl', ep_korszak: 'Korszak', ep_minden_kor: 'Minden korszak', ep_nincs_kor: 'Nincs korszakba sorolva', ep_min1: 'Legalább', ep_min2: 'épület', ep_szam: 'építész', ep_becsult: '(becsült: a házak építési éve alapján)', arch_galeria: 'Képgaléria', arch_epulet: 'épület a térképen', arch_wiki_hiba: 'A Wikipédia-adatlap most nem érhető el.', arch_ures: 'Nincs adat.', legend_cim: 'Építés ideje', reteg_magassag: 'Magasság (szintek száma)', mod_korszak: 'Korszak', mod_szint: 'Szintek', szint_kicsi: '1 szint', szint_nagy: '40 szint',
     kiemel: 'Kiemelés', vedett: 'Védett épületek', wiki: 'Wikipédia-cikkel rendelkezők', lechner: 'Lechner-épületek',
     kereso_ph: 'Keresés: név, cím, OSM-id', utak_gomb: 'Utak', utak_cim: 'Utak és utcanevek ki/be', utak_nincs: 'nincs utak.json', kereso_nincs: 'Nincs találat', ved_ph: 'Keresés: név, cím, törzsszám', lak_ph: 'Keresés a lakótelepek között', lak_db: '{n} lakótelep', lak_ker: 'ker.', mag_cim: 'Honnan származnak a magassági adatok?', mag_1: 'A legtöbb épület (kb. 95%) magasságát az EUBUCCO nyílt épületadatbázis becslése adja; ez gépi tanulással készült, kb. ±4 m pontosságú.', mag_2: 'Ahol az OpenStreetMapban szerepel a magasság (height) vagy a szintszám (building:levels, szintenként 3 m), azt használjuk (kb. 3 300 épület).', mag_3: 'Néhány épületnél a kerületi szintszám-térkép, a műemléki adat vagy kézi javítás ad pontosabb értéket.', mag_4: 'Ahol semmilyen adat nincs, 15 m az alapértelmezett magasság (kb. 10 000 épület).', mag_5: 'A szín a szintek számát mutatja; ha nincs szintszám, a magasságot 3,2 m-rel osztjuk. A Duna szintje a nulla szint (kb. 96 m).', ved_mind: 'Minden kerület', ved_db: '{n} védett épület', ved_tobb: 'Az első {k} találat látszik; szűkítsd a keresést.',
     epulet: 'épület', ma: 'Ma', betoltes: 'A város építése',
@@ -52,7 +53,7 @@ const SZOVEG = {
     ev_kozeli: 'Közeli találat alapján párosítva, ellenőrizendő.',
   },
   en: {
-    cim: 'Budapest, building by building', varos: 'Budapest', forras_sor: 'Terrain: NASA SRTM · Data: OpenStreetMap', oldal_cim: 'Age of Budapest\'s buildings - interactive 3D map', alcim: 'Every building standing today, sorted by age and basic information.', about_gomb: 'About', vedett_leiras: 'About one building in {n} is protected under the National Building Register (OÉNY) and district regulations.', vedett_muemlek: 'Listed monument', vedett_helyi: 'Locally protected', vedett_ossz: 'Total', about_cim: 'Budapest building by building', about_szoveg: 'Text coming soon.', about_alap: 'The interface is based on Amsterdam, building by building (Alex Barakov, MIT licence). Data: OpenStreetMap, E-Örökség, Wikipedia, Wikimedia Commons; terrain: NASA SRTM.', nez_period: 'Eras', nez_layers: 'Layers', nez_vedett: 'Protected', nez_magassag: 'Height', nez_lakotelep: 'Estates', nez_arch: 'Styles', nez_epitesz: 'Architects', reteg_lakotelep: 'Housing estates', lakotelep_leiras: '{e} housing estates, {n} buildings in total.', ep_ker: 'Search architects', dij_ybl: 'Ybl Miklós Prize', dij_prima: 'Prima Primissima Award', dij_nivo: 'Budapest Architecture Prize', dij_cimke: 'Awards', ep_sorrend: 'Order', ep_s_abc: 'A–Z', ep_s_tobb: 'Most buildings first', ep_s_kevesebb: 'Fewest buildings first', ep_korszak: 'Era', ep_minden_kor: 'All eras', ep_nincs_kor: 'Not assigned to an era', ep_min1: 'At least', ep_min2: 'buildings', ep_szam: 'architects', ep_becsult: '(estimated from the buildings\' construction years)', arch_galeria: 'Gallery', arch_epulet: 'buildings on the map', arch_wiki_hiba: 'The Wikipedia profile is unavailable right now.', arch_ures: 'No data.', legend_cim: 'Built in', reteg_magassag: 'Height (number of storeys)', mod_korszak: 'Era', mod_szint: 'Storeys', szint_kicsi: '1 storey', szint_nagy: '40 storeys',
+    cim: 'Budapest, building by building', varos: 'Budapest', forras_sor: 'Terrain: NASA SRTM · Data: OpenStreetMap', oldal_cim: 'Age of Budapest\'s buildings - interactive 3D map', alcim: 'Every building standing today, sorted by age and basic information.', about_gomb: 'About', vedett_leiras: 'About one building in {n} is protected under the National Building Register (OÉNY) and district regulations.', vedett_muemlek: 'Listed monument', vedett_helyi: 'Locally protected', vedett_ossz: 'Total', about_cim: 'Budapest building by building', about_szoveg: 'Text coming soon.', about_alap: 'The interface is based on Amsterdam, building by building (Alex Barakov, MIT licence). Data: OpenStreetMap, E-Örökség, Wikipedia, Wikimedia Commons; terrain: NASA SRTM.', nez_period: 'Eras', nez_layers: 'Layers', nez_vedett: 'Protected', nez_magassag: 'Height', nez_lakotelep: 'Estates', nez_arch: 'Styles', nez_epitesz: 'Architects', nez_hiresek: 'Famous people', hr_ker: 'Search famous people (name, occupation)', hr_s_tobb: 'Most plaques first', hr_s_szul: 'By year of birth', hr_korszak: 'Era of death', hr_szam: 'people', hr_tabla: 'plaques', reteg_lakotelep: 'Housing estates', lakotelep_leiras: '{e} housing estates, {n} buildings in total.', ep_ker: 'Search architects', dij_ybl: 'Ybl Miklós Prize', dij_prima: 'Prima Primissima Award', dij_nivo: 'Budapest Architecture Prize', dij_cimke: 'Awards', ep_sorrend: 'Order', ep_s_abc: 'A–Z', ep_s_tobb: 'Most buildings first', ep_s_kevesebb: 'Fewest buildings first', ep_korszak: 'Era', ep_minden_kor: 'All eras', ep_nincs_kor: 'Not assigned to an era', ep_min1: 'At least', ep_min2: 'buildings', ep_szam: 'architects', ep_becsult: '(estimated from the buildings\' construction years)', arch_galeria: 'Gallery', arch_epulet: 'buildings on the map', arch_wiki_hiba: 'The Wikipedia profile is unavailable right now.', arch_ures: 'No data.', legend_cim: 'Built in', reteg_magassag: 'Height (number of storeys)', mod_korszak: 'Era', mod_szint: 'Storeys', szint_kicsi: '1 storey', szint_nagy: '40 storeys',
     kiemel: 'Highlight', vedett: 'Protected buildings', wiki: 'With a Wikipedia article', lechner: 'Lechner buildings',
     kereso_ph: 'Search: name, address, OSM id', utak_gomb: 'Streets', utak_cim: 'Show/hide streets and street names', utak_nincs: 'utak.json missing', kereso_nincs: 'No results', ved_ph: 'Search: name, address, register no.', lak_ph: 'Search among the estates', lak_db: '{n} housing estates', lak_ker: 'district', mag_cim: 'Where do the height data come from?', mag_1: 'The height of most buildings (about 95%) is an estimate from the open EUBUCCO building database, produced by machine learning with roughly ±4 m accuracy.', mag_2: 'Where OpenStreetMap has a height or a number of levels (building:levels, 3 m per level), that is used (about 3,300 buildings).', mag_3: 'For some buildings a district floor-count map, heritage records or manual corrections give a more accurate value.', mag_4: 'Where no data exists, the default height is 15 m (about 10,000 buildings).', mag_5: 'The colour shows the number of storeys; without a storey count, the height is divided by 3.2 m. The Danube level is the zero level (about 96 m).', ved_mind: 'All districts', ved_db: '{n} protected buildings', ved_tobb: 'Showing the first {k} results; narrow your search.',
     epulet: 'buildings', ma: 'Today', betoltes: 'Building the city',
@@ -684,6 +685,42 @@ function kozelitoIdo(p) { return +p.ev_kozelito_tol === +p.ev_kozelito_ig ? Stri
 let adatlapok = null;
 const adatlapBe = fetch('adatlapok.json').then(r => (r.ok ? r.json() : null)).then(j => { adatlapok = j; }).catch(() => {});
 const adatlapAdat = p => (adatlapok && p && adatlapok.adatlapok[(p.osm_tipus || 'way') + '/' + p.id]) || null;
+// ---------- Plaques (emlektablak.json <- py facts_plaques.py json): the photo and the known caption (whom/what, sculptor) in the card; the photo is loaded from Wikimedia Commons ----------
+let emlektablak = null;
+const emlektablakBe = fetch('emlektablak.json').then(r => (r.ok ? r.json() : null)).then(j => { emlektablak = j; }).catch(() => {});
+const emlektablaHtml = p => {
+  if (!emlektablak || !p) return '';
+  // the plaque may be attached to any part of a multi-part building: the own id plus the ids in the parts list ("way 123: ...")
+  const kulcsok = new Set([(p.osm_tipus || 'way') + '/' + p.id]);
+  String(p.csoport_reszek || '').split('\n').forEach(sor => { const m = /^(way|relation|node) (\d+):/.exec(sor); if (m) kulcsok.add(m[1] + '/' + m[2]); });
+  const lista = [...kulcsok].flatMap(k => emlektablak[k] || []);
+  if (!lista.length) return '';
+  const en = NYELV === 'en';
+  const wikiUrl = c => 'https://hu.wikipedia.org/wiki/' + encodeURIComponent(c.replace(/ /g, '_'));
+  // text with Wikipedia links on the listed parts: pairs = [[shown text, article title], ...] (only existing articles are listed by facts_plaques.py)
+  const linkel = (szoveg, parok) => {
+    let h = esc(szoveg || '');
+    (parok || []).forEach(([mut, cim]) => {
+      const e1 = esc(mut), i = h.indexOf(e1);
+      if (e1 && i >= 0) h = h.slice(0, i) + `<a href="${esc(wikiUrl(cim))}" target="_blank" rel="noopener noreferrer">${e1}</a>` + h.slice(i + e1.length);
+    });
+    return h;
+  };
+  const egy = e => {
+    const kt = !!e.q;                                       // Köztérkép-only entry: e.u = photo (only where the licence allows), e.q = its page
+    const lap = kt ? e.q : (e.kt || '');                    // the Köztérkép page (more information there), wherever there is one
+    const commons = e.f ? `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(e.f.replace(/ /g, '_'))}` : '';
+    const src = kt ? e.u : (e.f ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(e.f)}?width=360` : '');
+    const kep = src ? `<a href="${esc(lap || commons)}" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="${esc(src)}" alt="${esc(e.t)}"></a>` : '';
+    const ktLink = lap ? `<a href="${esc(lap)}" target="_blank" rel="noopener noreferrer">Köztérkép</a>` : '';
+    const fotoSor = kt ? (e.u ? `${en ? 'Photo' : 'Fotó'}: ${esc(e.s)}, ${esc(e.l)} · ${ktLink}` : `<a href="${esc(e.q)}" target="_blank" rel="noopener noreferrer">${en ? 'Photo on Köztérkép' : 'Fotó a Köztérképen'}</a>`)
+      : `${en ? 'Photo' : 'Fotó'}: ${esc(e.s || 'Wikimedia Commons')}${e.l ? ', ' + esc(e.l) : ''} · <a href="${esc(commons)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>${ktLink ? ' · ' + ktLink : ''}`;
+    return `<figure>${kep}<figcaption><strong>${linkel(e.t, e.tl)}</strong>${e.k ? `<br>${en ? 'Sculptor' : 'Alkotó'}: ${linkel(e.k, e.kl)}` : ''}<br><small>${fotoSor}</small></figcaption></figure>`;
+  };
+  const elso = lista.slice(0, 3), tobbi = lista.slice(3);
+  return `<section class="emlektabla"><h4>${en ? 'Plaques' : 'Emléktábla'} <small>(${lista.length})</small></h4>${elso.map(egy).join('')}`
+    + (tobbi.length ? `<details><summary>${en ? 'Show ' + tobbi.length + ' more' : 'További ' + tobbi.length + ' tábla'}</summary>${tobbi.map(egy).join('')}</details>` : '') + `</section>`;
+};
 const biztonsagosUrl = u => /^https?:\/\/[^\s"'<>]+$/i.test(u || '');
 // Image gallery in the card (as in the Amsterdam project): large image, ‹ › arrows, the label in the image corner, the source below, then label buttons row by row (e.g. year).
 // Sources: the automatic photo (Commons, Budapest100, ...) + the data sheet's images (adatlapok.json) + the "Image links" given in the editor. The label is the year in the caption, otherwise the index.
@@ -813,7 +850,7 @@ function kartyaHtml(p, rogzitett) {
     if (p.hid_ujjaepitve) sorok.push([NYELV === 'en' ? 'Rebuilt' : 'Újjáépítés', esc(p.hid_ujjaepitve)]);
   }
   if (p.zona_tervezo && !(p.tervezo && archFold(p.tervezo).includes(archFold(p.zona_tervezo)))) sorok.push([t('zona_tervezo'), esc(p.zona_tervezo) + (p.zona_tervezo_nev ? ` <small>(${esc(p.zona_tervezo_nev)})</small>` : '')]);
-  if (p.tervezo) sorok.push([t('tervezo'), esc(p.tervezo) + (p.tervezo_forras ? ` <small>(${esc(forrasNev(p.tervezo_forras) || p.tervezo_forras)})</small>` : '')]);
+  if (p.tervezo) sorok.push([t('tervezo'), esc(p.tervezo) + (p.tervezo_forras && p.tervezo_forras !== 'bolla' ? ` <small>(${esc(forrasNev(p.tervezo_forras) || p.tervezo_forras)})</small>` : '')]);
   if (p.iroda) sorok.push([t('iroda'), esc(p.iroda)]);
   if (p.stilus) sorok.push([t('stilus'), esc(p.stilus)]);
   const ved = vedettsegSzoveg(p);
@@ -840,6 +877,7 @@ function kartyaHtml(p, rogzitett) {
   });
   html += `<section><dl>${sorok.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></section>`;
   if (tobb.length) html += `<section class="tobbet"><h4>${NYELV === 'en' ? 'Learn more' : 'Tudj meg többet'}</h4><div>${tobb.join('<br>')}</div></section>`;
+  html += emlektablaHtml(p);
   if (p.hid && p.hid_megj) html += `<section><small>${esc(p.hid_megj)}</small></section>`;
   if (adatlap && adatlap.szoveg) html += `<section class="adatszoveg"><div style="white-space:pre-line">${esc(adatlap.szoveg)}</div></section>`;
   if (p.about) html += `<section><div style="white-space:pre-line">${esc(p.about)}</div></section>`;
@@ -848,7 +886,6 @@ function kartyaHtml(p, rogzitett) {
     try { host = new URL(p.link_url).hostname.replace(/^www\./, ''); } catch (e) { /* the full address stays */ }
     html += `<section><a href="${esc(p.link_url)}" target="_blank" rel="noopener noreferrer">${esc(host)}</a></section>`;
   }
-  if (szerkeszto && p.csoport_reszek) html +=`<section><h4>${NYELV === 'en' ? 'Parts of the building' : 'Az épület részei'}</h4><div style="white-space:pre-line"><small>${esc(p.csoport_reszek)}</small></div></section>`;
   if (wikiCikkek(p).length) html += `<section class="wikikivonat"><small>${t('wiki_betolt')}</small></section>`;
 
   const forrasok = [...wikipediaLinkek(p)];
@@ -1218,7 +1255,7 @@ var aktNezet = null;
 function setNezet(n) {
   if (aktNezet !== n) {      // when switching tabs, the previous tab's filter (architect, style, estate) must not stay on the map
     aktNezet = n;
-    archSzuro = null; archZonaAzon = new Set(); hazKiem = false; epAktiv = null; epUnio = false; clearTimeout(epUnioIdo);
+    archSzuro = null; archZonaAzon = new Set(); hazKiem = false; epAktiv = null; hrAktiv = null; hrUnio = false; clearTimeout(hrUnioIdo); epUnio = false; clearTimeout(epUnioIdo);
     epPopupTok++; archPopupTok++;
     const pp0 = document.getElementById('arch-popup'); if (pp0) pp0.hidden = true;
     archLepteto(null);
@@ -1235,8 +1272,10 @@ function setNezet(n) {
   setMode(n === 'magassag' ? MODE.floors : MODE.period);      // also calls frissitKiemelest
   document.getElementById('nez-arch').hidden = n !== 'arch';
   document.getElementById('nez-epitesz').hidden = n !== 'epitesz';
+  document.getElementById('nez-hiresek').hidden = n !== 'hiresek';
   archNezet(n === 'arch');
   epiteszNezet(n === 'epitesz');
+  hiresekNezet(n === 'hiresek');
 }
 document.querySelectorAll('.nez button').forEach(b => b.addEventListener('click', () => setNezet(b.dataset.nez)));
 
@@ -1911,6 +1950,7 @@ function alkalmazSzoveg() {
   magInfoRender();
   if (document.getElementById('lakotelep').checked) lakotelepInfoRender();
   epNyelvFrissit();
+  hrNyelvFrissit();
   renderLegend();
   archNyelvFrissit();
   drawHist();
@@ -1942,7 +1982,7 @@ function keresoEpit() {
     const p = epuletek[gid];
     if (!p || (!p.nev && !p.cim && !p.nev_kozepulet && !p.lechner_nev && !p.zona_nev)) continue;
     if (!p.hid) {
-      const k = (p.osm_tipus || 'way') + ':' + p.id;
+      const k = p.csoport ? 'csoport:' + p.csoport : (p.osm_tipus || 'way') + ':' + p.id;      // a group of buildings (its pieces) appears as one result
       if (lattuk.has(k)) continue;
       lattuk.add(k);
     }
@@ -1981,8 +2021,16 @@ function keres(q) {
   if (tisztabb.length) szavak = tisztabb;
   const ki = [];
   const talal = szavak.map(keresoSzoPar);
+  const lattuk = new Map();      // separate outlines of one building (same name and address within 150 m, e.g. the wings of a school) appear as one result
   for (const [gid, s] of keresoIndex) {
-    if (talal.every(f => f(s))) { ki.push(gid); if (ki.length >= KERESO_MAX) break; }
+    if (!talal.every(f => f(s))) continue;
+    const p = epuletek[gid], kulcs = (p.nev || '') + '|' + (p.cim || '') + '|' + (p.nev_kozepulet || '');
+    if (p.lat != null && !p.hid) {
+      const dx = (p.lon - LON0) * COSLAT * 111320, dz = (p.lat - LAT0) * 110574, regi = lattuk.get(kulcs) || [];
+      if (regi.some(([x, z]) => Math.hypot(x - dx, z - dz) < 150)) continue;
+      regi.push([dx, dz]); lattuk.set(kulcs, regi);
+    }
+    ki.push(gid); if (ki.length >= KERESO_MAX) break;
   }
   const cimKulcs = g => { const p = epuletek[g]; return String(p.cim ? p.cim.split(';')[0] : (p.nev || p.lechner_nev || '')); };
   return ki.sort((a, b) => cimKulcs(a).localeCompare(cimKulcs(b), 'hu', { numeric: true }));      // e.g. the house numbers of a street in order
@@ -3265,6 +3313,88 @@ document.getElementById('ep-lista').addEventListener('click', ev => {
   if (sor) epiteszValaszt(sor.dataset.k);
 });
 
+// ---------- Famous people tab (hiresek.json <- py facts_hiresek.py): the people the plaques commemorate; same behaviour as the Architects tab ----------
+let hrUnio = false, hrUnioIdo = 0;      // var-like: setNezet calls hiresekNezet at startup, before these declarations are reached
+async function hrNevekEpit() {
+  const [hj] = await Promise.all([fetch('hiresek.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})), emlektablakBe]);
+  const emb = new Map();       // article title -> { nev, elet, leiras, gids:Set, tablak:Set }
+  const kulcsGid = new Map();  // plaque key ("way/123") -> gids of the buildings that show it
+  epuletek.forEach((p, gid) => {
+    if (!p || p.hid) return;
+    const ks = [(p.osm_tipus || 'way') + '/' + p.id];
+    String(p.csoport_reszek || '').split('\n').forEach(sor => { const m = /^(way|relation|node) (\d+):/.exec(sor); if (m) ks.push(m[1] + '/' + m[2]); });
+    ks.forEach(k => { if (emlektablak && emlektablak[k]) { if (!kulcsGid.has(k)) kulcsGid.set(k, []); kulcsGid.get(k).push(gid); } });
+  });
+  kulcsGid.forEach((gids, k) => emlektablak[k].forEach((tabla, i) => (tabla.tl || []).forEach(([, cikk]) => {
+    const h = hj[cikk]; if (!h) return;
+    let e = emb.get(cikk);
+    if (!e) emb.set(cikk, e = { k: archFold(cikk), cikk, nev: h.n, elet: h.e, leiras: h.l || '', gids: new Set(), tablak: new Set() });
+    gids.forEach(g => e.gids.add(g)); e.tablak.add(k + '#' + i);
+  })));
+  hrNevek = [...emb.values()].map(e => ({ ...e, szam: e.tablak.size, gids: [...e.gids] })).sort((a, b) => a.nev.localeCompare(b.nev, 'hu'));
+}
+function hrKorokRendel() {
+  const korIdx = ev => periods.findIndex(q => q.to !== 0 && ev >= q.from && ev <= q.to);
+  hrNevek.forEach(e => { e.kor = e.elet && e.elet[1] ? korIdx(e.elet[1]) : -1; });
+  const sel = document.getElementById('hr-kor'), regi = sel.value;
+  sel.innerHTML = `<option value="">${esc(t('ep_minden_kor'))}</option>` + periods.map((q, i) => q.to === 0 ? '' : `<option value="${i}">${esc(korNev(i))}</option>`).join('');
+  sel.value = regi;
+}
+function hrSzuroKiemel(sorok, aktiv) {
+  clearTimeout(hrUnioIdo);
+  hrUnioIdo = setTimeout(() => {
+    if (hrAktiv || document.getElementById('nez-hiresek').hidden) return;
+    if (!aktiv) { if (hrUnio) { hrUnio = false; archSzuro = null; archZonaAzon = new Set(); frissitKiemelest(); archLepteto(null); } return; }
+    const s = new Set(); sorok.forEach(e => e.gids.forEach(g => s.add(g)));
+    hrUnio = true; archSzuro = s; archZonaAzon = new Set();
+    frissitKiemelest();
+    archLepteto(s.size <= 4000 ? s : null);
+  }, 150);
+}
+function hiresekRender() {
+  if (!hrKesz) return;
+  const lista = document.getElementById('hr-lista'), ker = archFold(document.getElementById('hr-ker').value.trim());
+  const kor = document.getElementById('hr-kor').value, sorrend = document.getElementById('hr-sorrend').value;
+  const sorok = hrNevek.filter(e => (!ker || e.k.includes(ker) || archFold(e.leiras).includes(ker)) && (kor === '' || e.kor === +kor));
+  if (sorrend === 'db') sorok.sort((a, b) => b.szam - a.szam || a.nev.localeCompare(b.nev, 'hu'));
+  else if (sorrend === 'szul') sorok.sort((a, b) => (a.elet[0] ?? 9999) - (b.elet[0] ?? 9999) || a.nev.localeCompare(b.nev, 'hu'));
+  document.getElementById('hr-db').textContent = sorok.length + ' / ' + hrNevek.length + ' ' + t('hr_szam');
+  lista.innerHTML = sorok.map(e => `<div class="ep-sor${hrAktiv === e.cikk ? ' aktiv' : ''}" data-k="${esc(e.cikk)}" title="${esc(e.leiras)}">${esc(e.nev)} <small>${e.elet && e.elet[0] ? `(${e.elet[0]}–${e.elet[1] || ''})` : ''} · ${e.szam} ${esc(t('hr_tabla'))}</small></div>`).join('');
+  hrSzuroKiemel(sorok, !!(ker || kor !== ''));
+}
+function hiresekValaszt(cikk) {
+  if (hrAktiv === cikk) cikk = null;
+  hrAktiv = cikk;
+  const e = cikk && hrNevek.find(x => x.cikk === cikk);
+  archZonaAzon = new Set();
+  archSzuro = e ? new Set(e.gids) : null;
+  const pp = document.getElementById('arch-popup');
+  epPopupTok++;
+  if (e) { const tok = epPopupTok; archPopupTok = tok; archPopupMutat({ nev: e.nev, l: '', w: ['=' + e.cikk], nw: false, tok }, archKiv); }
+  else if (pp) pp.hidden = true;
+  frissitKiemelest();
+  archLepteto(archSzuro);
+  hiresekRender();
+}
+async function hiresekNezet(be) {
+  if (!be) { hrUnio = false; clearTimeout(hrUnioIdo); if (hrAktiv) { hrAktiv = null; if (hrKesz) hiresekRender(); } return; }
+  if (!hrBetoltes) hrBetoltes = (async () => { await hrNevekEpit(); hrKorokRendel(); hrKesz = true; })();
+  await hrBetoltes;
+  if (document.getElementById('nez-hiresek').hidden) return;
+  hiresekRender();
+}
+function hrNyelvFrissit() {
+  const ker = document.getElementById('hr-ker'); if (ker) ker.placeholder = t('hr_ker');
+  if (hrKesz) { hrKorokRendel(); hiresekRender(); }
+}
+document.getElementById('hr-ker').addEventListener('input', hiresekRender);
+document.getElementById('hr-sorrend').addEventListener('change', hiresekRender);
+document.getElementById('hr-kor').addEventListener('change', hiresekRender);
+document.getElementById('hr-lista').addEventListener('click', ev => {
+  const sor = ev.target.closest('.ep-sor');
+  if (sor) hiresekValaszt(sor.dataset.k);
+});
+
 async function ertPanel(doboz) {
   const nyit = document.createElement('button'); nyit.type = 'button'; nyit.textContent = 'Értékleltár-ellenőrzés'; nyit.style.marginTop = '6px';
   const tart = document.createElement('div'); tart.id = 'ert-doboz'; tart.hidden = true;
@@ -3431,12 +3561,12 @@ fetch('/api/ping', { cache: 'no-store' }).then(r => r.json()).then(d => {
   if (eAz) { const talalat = keres(eAz); if (talalat.length) setTimeout(() => repulj(talalat[0]), 800); }
 }
 let melyLinkNincs = false;
-// deep links: ?tab=period|arch|epitesz|vedett|lakotelep|magassag  ?architect=<name>  ?estate=<estate name>  ?lang=en|hu
+// deep links: ?tab=period|arch|epitesz|hiresek|vedett|lakotelep|magassag  ?architect=<name>  ?estate=<estate name>  ?lang=en|hu
 {
   const q = new URLSearchParams(location.search);
   const tab = q.get('tab'), ar = q.get('architect'), tel = q.get('estate');
   const egyszeru = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-  const fulek = ['period', 'arch', 'epitesz', 'vedett', 'lakotelep', 'magassag'];
+  const fulek = ['period', 'arch', 'epitesz', 'hiresek', 'vedett', 'lakotelep', 'magassag'];
   if (ar) {
     setNezet('epitesz');
     epBetoltes.then(() => {

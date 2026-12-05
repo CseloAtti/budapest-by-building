@@ -66,13 +66,13 @@ CITY_MIN_RADIUS = 3      # SRTM cell: in the built-up area the lowest point with
 
 # identical to the era list of index.html and year_estimate.py
 ERAS = [
-    (1, 1866, "1866-ig – Kiegyezés előtt", "to 1866 – Before the Compromise", "#7a1f1f"),
-    (1867, 1918, "1867–1918 – Dualizmus", "1867–1918 – Dualism", "#d9653b"),
-    (1919, 1944, "1919–1944 – Horthy-korszak", "1919–1944 – Horthy era", "#e8b04a"),
-    (1945, 1956, "1945–1956 – Rákosi-korszak", "1945–1956 – Rákosi era", "#6aa84f"),
-    (1957, 1989, "1957–1989 – Kádár-korszak", "1957–1989 – Kádár era", "#2e8b8b"),
-    (1990, 2010, "1990–2010 – Rendszerváltás utáni évek", "1990–2010 – Post-transition years", "#3d85c6"),
-    (2011, 9999, "2011-től – Napjaink", "2011 onwards – Present day", "#8e5bb5"),
+    (1, 1866, "1866-ig – Kiegyezés előtt", "to 1866 – Before the Compromise", "#fc6200"),
+    (1867, 1918, "1867–1918 – Dualizmus", "1867–1918 – Dualism", "#fcac55"),
+    (1919, 1944, "1919–1944 – Horthy-korszak", "1919–1944 – Horthy era", "#e5ca90"),
+    (1945, 1956, "1945–1956 – Rákosi-korszak", "1945–1956 – Rákosi era", "#aebd95"),
+    (1957, 1989, "1957–1989 – Kádár-korszak", "1957–1989 – Kádár era", "#6aa8a4"),
+    (1990, 2010, "1990–2010 – Rendszerváltás utáni évek", "1990–2010 – Post-transition years", "#337ea8"),
+    (2011, 9999, "2011-től – Napjaink", "2011 onwards – Present day", "#01367d"),
 ]
 RUIN_ERA = 0     # ancient and medieval ruins are not a separate category: they belong to the "before 1867" era (the "rom" field is still shown on the card)
 

@@ -33,7 +33,7 @@ COUNT_TARGET = 15 * 1024 * 1024                # target size of one data piece (
 FILE_LIMIT = 20000
 
 # the files and folders needed by the viewer (relative to the terkep3d folder)
-FILES = ["index.html", "app.js", "styles.css", "worker.js", "bridges.js", "adatlapok.json", "epitesz.json", "epitesz_dijak.json",
+FILES = ["index.html", "app.js", "styles.css", "worker.js", "bridges.js", "adatlapok.json", "emlektablak.json", "hiresek.json", "epitesz.json", "epitesz_dijak.json",
           "favicon.svg", "epitesz_elete.json", "epitesz_korok_kezi.json", "epitesz_kizart.json", "kerulethatarok.json", "zonak.json",
           "LICENSE-amsterdam.txt", "LICENSE-threejs.txt", "megosztas_hu.png", "megosztas_en.png"]
 FOLDERS = ["vendor", "arculat"]

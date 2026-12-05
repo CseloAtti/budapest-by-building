@@ -39,6 +39,7 @@
     <button type="button" data-nez="period"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span class="tx" data-t="nez_period"></span></button>
     <button type="button" data-nez="arch"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5"/><path d="M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg><span class="tx" data-t="nez_arch"></span></button>
     <button type="button" data-nez="epitesz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg><span class="tx" data-t="nez_epitesz"></span></button>
+    <button type="button" data-nez="hiresek"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="tx" data-t="nez_hiresek"></span></button>
     <button type="button" data-nez="vedett"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><span class="tx" data-t="nez_vedett"></span></button>
     <button type="button" data-nez="lakotelep"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg><span class="tx" data-t="nez_lakotelep"></span></button>
     <button type="button" data-nez="magassag"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20V12M12 20V5M17 20V9"/></svg><span class="tx" data-t="nez_magassag"></span></button>
@@ -92,6 +93,18 @@
       <small id="ep-db" class="ep-db"></small>
       </div>
       <div id="ep-lista" class="ep-lista"></div>
+    </section>
+    <section id="nez-hiresek" hidden>
+      <div class="ep-fej">
+      <input type="search" id="hr-ker" class="ep-ker" autocomplete="off" spellcheck="false">
+      <div class="ep-szuro">
+        <label><span data-t="ep_sorrend"></span>
+          <select id="hr-sorrend"><option value="abc" data-t="ep_s_abc"></option><option value="db" data-t="hr_s_tobb"></option><option value="szul" data-t="hr_s_szul"></option></select></label>
+        <label><span data-t="hr_korszak"></span> <select id="hr-kor"><option value=""></option></select></label>
+      </div>
+      <small id="hr-db" class="ep-db"></small>
+      </div>
+      <div id="hr-lista" class="ep-lista"></div>
     </section>
     <section id="nez-arch" hidden>
       <div id="arch-lista" class="arch-lista"></div>

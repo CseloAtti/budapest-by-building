@@ -32,8 +32,8 @@ def generation():
     with open(OUTPUT, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["osm_tipus", "id", "ev_tol", "ev_ig", "szoveg", "forras"])
-        for t, i, from_, to, name_, remark in rows:
-            w.writerow([t, i, from_, to, "kézi korszak: " + name_ + (" – " + remark if remark else ""), "kezi"])
+        for t, i, from_, to, name_, _remark in rows:      # the remark stays in the CSV only, it is not shown on the card
+            w.writerow([t, i, from_, to, "kézi korszak: " + name_, "kezi"])
     return len(rows)
 
 
