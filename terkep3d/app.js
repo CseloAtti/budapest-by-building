@@ -877,7 +877,6 @@ function kartyaHtml(p, rogzitett) {
   });
   html += `<section><dl>${sorok.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></section>`;
   if (tobb.length) html += `<section class="tobbet"><h4>${NYELV === 'en' ? 'Learn more' : 'Tudj meg többet'}</h4><div>${tobb.join('<br>')}</div></section>`;
-  html += emlektablaHtml(p);
   if (p.hid && p.hid_megj) html += `<section><small>${esc(p.hid_megj)}</small></section>`;
   if (adatlap && adatlap.szoveg) html += `<section class="adatszoveg"><div style="white-space:pre-line">${esc(adatlap.szoveg)}</div></section>`;
   if (p.about) html += `<section><div style="white-space:pre-line">${esc(p.about)}</div></section>`;
@@ -887,6 +886,7 @@ function kartyaHtml(p, rogzitett) {
     html += `<section><a href="${esc(p.link_url)}" target="_blank" rel="noopener noreferrer">${esc(host)}</a></section>`;
   }
   if (wikiCikkek(p).length) html += `<section class="wikikivonat"><small>${t('wiki_betolt')}</small></section>`;
+  html += emlektablaHtml(p);     // plaques come after the description texts
 
   const forrasok = [...wikipediaLinkek(p)];
   if (adatlap) (adatlap.forrasok || []).forEach(f => { if (biztonsagosUrl(f.url)) forrasok.push(`<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.nev || f.url)}</a>`); });
@@ -1735,6 +1735,8 @@ function vedNyelv() {
   const akt = sel.value;
   sel.innerHTML = `<option value="">${esc(t('ved_mind'))}</option>` + ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII'].map((r, i) => `<option value="${i + 1}">${r}. ${NYELV === 'en' ? 'district' : 'ker.'}</option>`).join('');
   sel.value = akt;
+  const ls = document.getElementById('lak-kerulet');      // the estates' district list is the same
+  if (ls) { const v = ls.value; ls.innerHTML = sel.innerHTML; ls.value = v; }
 }
 function vedSzuroFrissit() {
   const q = document.getElementById('ved-ker'); if (!q) return;
@@ -1771,7 +1773,13 @@ function vedSzuroFrissit() {
 })();
 document.getElementById('vedett').addEventListener('change', frissitKiemelest);
 var lakIpar = null, lakKiv = null, lakAdatCache = null;     // lakIpar: names of the industrial/commercial zones (zonak.json); these are not housing estates
-function lakBe(p) { return !!p.zona_nev && !(lakIpar && lakIpar.has(p.zona_nev)) && (!lakKiv || p.zona_nev === lakKiv); }
+function lakBe(p) { return !!p.zona_nev && !(lakIpar && lakIpar.has(p.zona_nev)) && (!lakKiv || p.zona_nev === lakKiv) && (!lakKerNevek || lakKerNevek.has(p.zona_nev)); }
+var lakKerNevek = null;      // names of the estates of the selected district; null: every district
+function lakKerSzur() {
+  const k = +document.getElementById('lak-kerulet').value || 0;
+  // an estate may lie in two districts ("VIII–IX"); without a district in zonak.json the coordinate decides
+  lakKerNevek = k ? new Set(lakAdat().filter(z => z.kr ? z.kr.split(/[–,-]/).includes(ROMAI_KER[k]) : keruletSzam(z) === k).map(z => z.nev)) : null;
+}
 // zones from the building data: name -> { db, lat, lon (median), r (about 90% radius, m), cikk (Wikipedia title) }
 function lakAdat() {
   if (lakAdatCache) return lakAdatCache;
@@ -1809,7 +1817,8 @@ function lakotelepInfoRender() {
 function lakFrissit() {
   const q = document.getElementById('lak-ker'); if (!q) return;
   const szavak = normal(q.value).split(/\s+/).filter(Boolean);
-  const ki = lakAdat().filter(z => { const s = normal(z.nev + ' ' + z.kr); return szavak.every(w => s.includes(w)); });
+  lakKerSzur();
+  const ki = lakAdat().filter(z => { const s = normal(z.nev + ' ' + z.kr); return (!lakKerNevek || lakKerNevek.has(z.nev)) && szavak.every(w => s.includes(w)); });
   const f = x => x.toLocaleString(NYELV === 'en' ? 'en' : 'hu-HU');
   document.getElementById('lak-db').textContent = t('lak_db').replace('{n}', f(ki.length));
   document.getElementById('lak-lista').innerHTML = ki.map(z => {
@@ -1858,6 +1867,12 @@ fetch('zonak.json').then(r => r.ok ? r.json() : null).then(j => {
 }).catch(() => {});
 (function lakKeresoInit() {
   document.getElementById('lak-ker').addEventListener('input', lakFrissit);
+  document.getElementById('lak-kerulet').addEventListener('change', () => {
+    lakKerSzur();
+    if (lakKiv && lakKerNevek && !lakKerNevek.has(lakKiv)) { lakKiv = null; const pp = document.getElementById('arch-popup'); if (pp) pp.hidden = true; }
+    lakFrissit();
+    frissitKiemelest();
+  });
   document.getElementById('lak-lista').addEventListener('click', ev => { const b = ev.target.closest('button[data-nev]'); if (b) lakValaszt(b.dataset.nev); });
 })();
 document.getElementById('lakotelep').addEventListener('change', () => { lakotelepInfoRender(); frissitKiemelest(); });

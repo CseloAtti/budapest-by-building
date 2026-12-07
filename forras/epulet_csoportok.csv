@@ -173,8 +173,7 @@ kez_1354404964;;way;1354404970;0
 mti-szekhaz;;way;250166529;1
 mti-szekhaz;;way;1188462708;0
 mti-szekhaz;;way;1188462709;0
-szent-istvan-bazilika;Szent István-bazilika;relation;20593058;1
-szent-istvan-bazilika;;way;443384185;0
+szent-istvan-bazilika;Szent István-bazilika;way;443384185;1
 szent-istvan-bazilika;;way;444306851;0
 szent-istvan-bazilika;;way;444306852;0
 szent-istvan-bazilika;;way;721868100;0
@@ -218,3 +217,5 @@ kez_kiss_janos_35_39;;way;250517312;0
 kez_kiss_janos_35_39;;way;1226795165;0
 kez_kiss_janos_35_39;;way;1226795164;0
 kez_kiss_janos_35_39;;way;1226795163;0
+hilton-budapest;Hilton Budapest;way;1585797347;0
+hilton-budapest;;relation;22333311;1

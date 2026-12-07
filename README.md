@@ -85,7 +85,7 @@ The repository contains the viewer, the editor server and the data-processing sc
 
 ```
 py editor_server.py
-# then open http://localhost:8000/terkep3d/index.html?adat=varos
+# then open http://localhost:8000/terkep3d/
 ```
 
 Public build (static files for hosting, split into <25 MiB files) and deployment to Cloudflare Workers:

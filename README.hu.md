@@ -85,7 +85,7 @@ A tárhely tartalmazza a megjelenítőt, a szerkesztő szervert és az adatfeldo
 
 ```
 py editor_server.py
-# majd: http://localhost:8000/terkep3d/index.html?adat=varos
+# majd: http://localhost:8000/terkep3d/
 ```
 
 Nyilvános kiadás (statikus fájlok, 25 MiB alatti darabokra bontva) és feltöltés a Cloudflare Workersre:

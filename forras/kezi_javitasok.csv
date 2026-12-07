@@ -5,7 +5,7 @@ way;24053205;szintek;8;kezi;https://hu.wikipedia.org/wiki/Sk%C3%A1la_Metr%C3%B3;
 way;24053205;magassag;28;kezi;https://hu.wikipedia.org/wiki/Sk%C3%A1la_Metr%C3%B3;;
 relation;11772;wikipedia;hu:Magyar Tudományos Akadémia;kezi;wikipedia;;
 way;24050409;wikipedia;hu:InterContinental Budapest Hotel;kezi;Wikipedia;;
-relation;20593057;wikipedia;hu:Szent István-bazilika (Budapest);kezi;Wikipedia;;
+way;443384185;wikipedia;hu:Szent István-bazilika (Budapest);kezi;Wikipedia;;
 relation;13062;wikipedia;-;kezi;wikipedia;;
 way;24000390;wikipedia;hu:Magyar Állami Operaház;kezi;-;;
 way;24321885;ev;1300;kezi;-;;
@@ -267,7 +267,7 @@ way;294671324;ev;2010;kezi;-;;
 way;294671325;ev;2010;kezi;-;;
 way;1064112528;ev;2010;kezi;-;;
 way;1012075156;ev;1970;kezi;-;;
-relation;5647453;budapest100_url;https://budapest100.hu/house/hess-andras-ter-1-2/;kezi;Hilton Budapest: a Hess András tér 1-2. oldal (nem a 3., az a szomszéd);;
+relation;22333311;budapest100_url;https://budapest100.hu/house/hess-andras-ter-1-2/;kezi;Hilton Budapest: a Hess András tér 1-2. oldal (nem a 3., az a szomszéd);;
 way;251476140;ev;1970;kezi;-;;
 way;637633084;nev;Hűvösvölgyi villamos végállomás;kezi;-;;
 way;637633084;ev;1900;kezi;-;;
@@ -1524,7 +1524,7 @@ way;252396707;tervezo;Gerlóczy Gedeon;kezi;Wikipédia művek-lista: Budapest XI
 way;128836546;tervezo;Gerlóczy Gedeon;kezi;Wikipédia művek-lista: Budapest XIII., Reitter Ferenc utca 7. lakóház, 1929;;
 way;260868259;tervezo;Gerlóczy Gedeon;kezi;Wikipédia művek-lista: Budapest VIII., Őr utca 4., lakóépület, 1932–1933;;
 way;364544897;tervezo;Gerlóczy Gedeon;kezi;Wikipédia művek-lista: Budapest XIV., Bonyhádi út 17., neobarokk villa, 1934–1935;;
-way;83180483;tervezo;Gerlóczy Gedeon;kezi;Wikipédia művek-lista: OTI Baleseti kórház. Budapest VIII., Fiumei út 13–17. (Körmendi Nándorral együtt) 1937–1939;;
+way;1584101652;tervezo;Gerlóczy Gedeon;kezi;Wikipédia művek-lista: OTI Baleseti kórház. Budapest VIII., Fiumei út 13–17. (Körmendi Nándorral együtt) 1937–1939;;
 way;781362750;tervezo;Gerlóczy Gedeon;kezi;Wikipédia művek-lista: Budapest II., Jurányi utca 6., lakóház, 1940;;
 way;404987617;tervezo;Gerlóczy Gedeon;kezi;Wikipédia művek-lista: Budapest XIV., Kerékgyártó utca 4., lakóház, 1933;;
 way;379427800;tervezo;Borbíró Virgil;kezi;Wikipédia művek-lista: Lakóház átalakítás, Budapest, Fortuna u. 9. 1921.;;
@@ -2139,8 +2139,8 @@ way;253459075;tervezo;Borbíró Virgil;kezi;Wikipédia művek-lista (kézi páro
 relation;19239;tervezo;Pollack Mihály, Hauszmann Alajos, Zoboki Gábor DLA habil., Demeter Nóra, Borbíró Virgil;kezi;Wikipédia művek-lista (kézi párosítás): A Wurm-udvar műemléki helyreállítása, Budapest, Dorottya u. 6., 1946.;;
 relation;18974;tervezo;"Lechner Ödön és Pártos Gyula; Bánáti Béla";kezi;Wikipédia művek-lista (kézi párosítás): 2022 Drechsler-palota (egykori Balettintézet) rekonstrukciója W Hotel Budapest, Andrássy út 25.;;
 way;269870987;tervezo;"Steindl Imre; Bánáti Béla";kezi;Wikipédia művek-lista (kézi párosítás): 2019 Tisza Lajos Irodaház, Házelnöki Rezidencia, Budapest, műemléki rekonstrukció;;
-relation;937002;ev;2016;kezi;wiki;;
-relation;937002;tervezo;Bánáti Béla;kezi;Wikipédia művek-lista (kézi párosítás): 2016 D8 Hotel, Budapest, V. kerület, Dorottya utca;;
+way;60242201;ev;2016;kezi;wiki;;
+way;60242201;tervezo;Bánáti Béla;kezi;Wikipédia művek-lista (kézi párosítás): 2016 D8 Hotel, Budapest, V. kerület, Dorottya utca;;
 way;422863070;ev;2015;kezi;wiki;;
 way;422863070;tervezo;Bánáti Béla;kezi;Wikipédia művek-lista (kézi párosítás): 2015 Budapest Airport, DHL Expressz Központ;;
 relation;11768;ev;2014;kezi;wiki;;
@@ -2237,7 +2237,7 @@ relation;2190149;tervezo;Zalaváry Lajos, Csontos Caba, Dobozy Miklós;kezi;wiki
 relation;2190149;wikipedia;hu:Péterfy Sándor Utcai Kórház-Rendelőintézet és Baleseti Központ;kezi;wiki;;
 way;239351916;ev;1966;kezi;wiki;;
 way;239351916;tervezo;Zalaváry Lajos;kezi;Wikipédia művek-lista (kézi párosítás): 1965–1966. Budapest XIV., Rákospatak utca 101 Nagyothallók Állami Intézete (ma: Dr.Török Béla speciális szakiskola);;
-relation;5647453;tervezo;Pintér Béla (1925–1992), Sedlmayr János (1932–2004), Zalaváry Lajos;kezi;Wikipédia művek-lista (kézi párosítás): 1968. Mathias Rex szálloda a Várban. Budapest I., Hess András tér 1–3. (Későbbi Hilton szálló);;
+relation;22333311;tervezo;Pintér Béla (1925–1992), Sedlmayr János (1932–2004), Zalaváry Lajos;kezi;Wikipédia művek-lista (kézi párosítás): 1968. Mathias Rex szálloda a Várban. Budapest I., Hess András tér 1–3. (Későbbi Hilton szálló);;
 relation;937001;tervezo;Zalaváry Lajos;kezi;Wikipédia művek-lista (kézi párosítás): 1979–1982. Budapest V., Roosevelt tér 2. Hotel Atrium-Hyatt (ma: Sofitel);;
 way;24323125;tervezo;"Wéber Antal (1823–1889); Zalaváry Lajos";kezi;Wikipédia művek-lista (kézi párosítás): 1991–1992. Budapest VIII., Rákóczi út 1–3. Kelet–Nyugat Kereskedelmi Központ (East-West Business Center);;
 way;293113235;ev;1971;kezi;wiki;;
@@ -2323,7 +2323,7 @@ way;259518692;tervezo;Wälder Gyula;kezi;Wikipédia művek-lista (kézi párosí
 relation;531808;tervezo;Wälder Gyula (1884–1944);kezi;Wikipédia művek-lista (kézi párosítás): 1927–29. Budapest, XI. Villányi út 15–27. Ciszterci gimnázium, neobarokk stílusban.;;
 way;858496628;tervezo;Foster + Partners;kezi;Wikipédia művek-lista (kézi párosítás): MOL Campus, Budapest XI., Dombóvári út 28. (2022);;
 way;261802235;tervezo;Meinig Artúr;kezi;"Wikipédia művek-lista (kézi párosítás): gróf Hunyady Imre palotája (Budapest; Trefort u. 3-5.)";;
-relation;19423550;tervezo;"Schusbek Pál; Lajta Béla";kezi;Wikipédia művek-lista (kézi párosítás): 1906–1907. Budapest V., Szent István tér 15. Hecht Jónás papírüzlete (volt bankfiók, ma: Kereskedelmi és Vendéglátóipari;;
+way;239212544;tervezo;"Schusbek Pál; Lajta Béla";kezi;Wikipédia művek-lista (kézi párosítás): 1906–1907. Budapest V., Szent István tér 15. Hecht Jónás papírüzlete (volt bankfiók, ma: Kereskedelmi és Vendéglátóipari;;
 way;259015579;ev;1898;kezi;wiki;;
 way;259015579;ev;1898;kezi;wiki;;
 way;259015579;tervezo;Korb Flóris;kezi;wiki;;
@@ -2470,7 +2470,7 @@ relation;3508408;tervezo;Siklós Mária;kezi;Wikipédia művek-lista (kézi pár
 way;188329204;tervezo;Fellner és Helmer, Vágó László, Siklós Mária;kezi;Wikipédia művek-lista (kézi párosítás): Budapesti Operettszínház rekonstrukciója, Budapest VI., Nagymező utca 17. (1999–2001);;
 relation;20411228;tervezo;Siklós Mária;kezi;Wikipédia művek-lista (kézi párosítás): Operaház Üzemháza, Budapest VI., Hajós utca 13–15. (1976);;
 way;227332935;tervezo;Siklós Mária;kezi;Wikipédia művek-lista (kézi párosítás): Katona József Színház rekonstrukciója, Budapest V., Petőfi Sándor utca 6. (1976);;
-relation;3470782;tervezo;"Lang Adolf (1848–1913); Siklós Mária";kezi;Wikipédia művek-lista (kézi párosítás): Állami Bábszínház rekonstrukciója, Budapest VI., Andrássy út 69. (1972);;
+way;1576439086;tervezo;"Lang Adolf (1848–1913); Siklós Mária";kezi;Wikipédia művek-lista (kézi párosítás): Állami Bábszínház rekonstrukciója, Budapest VI., Andrássy út 69. (1972);;
 way;265972334;tervezo;"Callmeyer Ferenc; Turányi Gábor";kezi;Wikipédia művek-lista (kézi párosítás): Európa Center irodaház, Budapest VII., Asbóth utca 12. – Károly körút 9–11. (1992);;
 way;274471779;tervezo;Turányi Gábor;kezi;Wikipédia művek-lista (kézi párosítás): Irodaház, Budapest XIV., Gyarmat utca 26. (1993);;
 relation;12697;tervezo;Hofer Miklós (1931-2011), Hübner Tibor (1897-1964), Horváth Lajos, Turányi Gábor;kezi;Wikipédia művek-lista (kézi párosítás): A Roosevelt téri irodaház („Spenótház”) átépítése, Budapest V., Roosevelt tér (2001–2005);;
@@ -2581,7 +2581,7 @@ way;781362750;tervezo;Gerlóczy Gedeon;kezi;Wikipédia művek-lista (kézi páro
 way;249380831;tervezo;Gerlóczy Gedeon;kezi;Wikipédia művek-lista (kézi párosítás): Budapest XII., Roskovics utca 8., lakóház, 1939–1940;;
 way;133432864;ev;1937;kezi;wiki;;
 way;133432864;tervezo;Gerlóczy Gedeon;kezi;Wikipédia művek-lista (kézi párosítás): Budapest XIII., Katona József utca 5., lakóépület, 1937;;
-way;83180483;tervezo;Gerlóczy Gedeon;kezi;Wikipédia művek-lista (kézi párosítás): OTI Baleseti kórház. Budapest VIII., Fiumei út 13–17. (Körmendi Nándorral együtt) 1937–1939;;
+way;1584101652;tervezo;Gerlóczy Gedeon;kezi;Wikipédia művek-lista (kézi párosítás): OTI Baleseti kórház. Budapest VIII., Fiumei út 13–17. (Körmendi Nándorral együtt) 1937–1939;;
 way;364544897;ev;1935;kezi;wiki;;
 way;364544897;tervezo;Gerlóczy Gedeon;kezi;Wikipédia művek-lista (kézi párosítás): Budapest XIV., Bonyhádi út 17., neobarokk villa, 1934–1935;;
 way;260868259;ev;1933;kezi;wiki;;
@@ -2658,7 +2658,7 @@ way;324040218;ev;1963;kezi;wiki;;
 way;324040218;tervezo;Jánossy György;kezi;Wikipédia művek-lista (kézi párosítás): Lakóház, Budapest I., Tóth Árpád sétány 27. (1961–1963, Hrecska Józseffel);;
 way;706621044;tervezo;Kővári György;kezi;Wikipédia művek-lista (kézi párosítás): A Déli pályaudvar felvételi épülete és pénztárcsarnoka, Budapest I., Krisztina körút 37. (1969–1975);;
 way;1500344451;tervezo;Pintér Béla;kezi;Wikipédia művek-lista (kézi párosítás): Lakóház, Budapest XII., Böszörményi út 42. (1959);;
-relation;5647453;tervezo;Pintér Béla (1925–1992), Sedlmayr János (1932–2004), Zalaváry Lajos;kezi;Wikipédia művek-lista (kézi párosítás): Hilton szálló (a domonkos kolostor és a jezsuita rendház maradványaival), Budapest I., Hess András tér 1–3. (1976);;
+relation;22333311;tervezo;Pintér Béla (1925–1992), Sedlmayr János (1932–2004), Zalaváry Lajos;kezi;Wikipédia művek-lista (kézi párosítás): Hilton szálló (a domonkos kolostor és a jezsuita rendház maradványaival), Budapest I., Hess András tér 1–3. (1976);;
 way;583478212;ev;1964;kezi;wiki;;
 way;583478212;tervezo;Preisich Gábor;kezi;Wikipédia művek-lista (kézi párosítás): Gyermekotthon (volt Münnich Ferenc gyermekotthon), Budapest II., Cseppkő utca 69. (1964);;
 way;249380832;ev;1961;kezi;wiki;;
@@ -3280,7 +3280,7 @@ way;198780352;tervezo;-;kezi;wiki;;
 way;220625071;tervezo;-;kezi;wiki;;
 way;477554229;tervezo;Hamburger István;kezi;wiki;;
 relation;1667500;tervezo;Iványi László, Kiss Albert;kezi;wiki;;
-way;297286358;tervezo;-;kezi;wiki;;
+relation;22437033;tervezo;-;kezi;wiki;;
 relation;19021577;tervezo;Jakab Árpád, Csimar Károly;kezi;oeny;;
 way;250520092;tervezo;Albin János;kezi;wiki;;
 way;371901361;tervezo;Komor Marcell, Komor János;kezi;wiki;;
@@ -4680,7 +4680,7 @@ way;243689215;kepek_linkek;1930 – Olbert Mariann | https://fortepan.download/f
 way;24711190;kepek_linkek;1977 – Balázs János | https://fortepan.download/file/fortepan-eu/2560/fortepan_200431.jpg;kezi;wiki;;
 way;24711190;kepek_linkek;"1977 – Balázs János | https://fortepan.download/file/fortepan-eu/2560/fortepan_200431.jpg
 1916 – Müllner János | https://fortepan.download/file/fortepan-eu/2560/fortepan_256277.jpg";kezi;wiki;;
-relation;20593058;kepek_linkek;"1931 – Pesti Brúnó | https://fortepan.download/file/fortepan-eu/2560/fortepan_32598.jpg
+way;443384185;kepek_linkek;"1931 – Pesti Brúnó | https://fortepan.download/file/fortepan-eu/2560/fortepan_32598.jpg
 1908 – Deutsche Fotothek / Brück und Sohn | https://fortepan.download/file/fortepan-eu/2560/fortepan_277835.jpg
 1963 – A Fővárosi Tanács VB Városrendezési és Építészeti Osztályának | https://fortepan.download/file/fortepan-eu/2560/fortepan_103884.jpg
 1963 – A Fővárosi Tanács VB Városrendezési és Építészeti Osztályának | https://fortepan.download/file/fortepan-eu/2560/fortepan_103886.jpg
@@ -4767,9 +4767,9 @@ way;253282208;tervezo;Magyari Éva, Pazár Béla, Polyák György;kezi;wiki;;
 way;253282208;kepek_linkek;2008 – MÉM MDK | https://maimagyarepiteszet.hu/wp-content/uploads/2026/02/bekasmegyer-evangelikus-templom-belso-01.jpg;kezi;wiki;;
 relation;17222009;kepek_linkek;2025 – Tiba | https://www.tiba-studio.com/attachment/thumbnail/1920x1080x-1/00/06/evksz-1.3.jpg;kezi;wiki;;
 relation;165909;tervezo;Kempelen Farkas, Zoboki Gábor;kezi;wiki;;
-relation;5647453;budapest100_url;-;kezi;Független ellenőrzés 2026-11-21 (forrás-párosítás): a Budapest100-oldal a Vörös Sün házé (Hess András tér 3.), nem a Hiltoné;;
-relation;5647453;budapest100_kep;-;kezi;Független ellenőrzés 2026-11-21 (forrás-párosítás): a Budapest100-oldal a Vörös Sün házé (Hess András tér 3.), nem a Hiltoné;;
-relation;5647453;budapest100_foto;-;kezi;Független ellenőrzés 2026-11-21 (forrás-párosítás): a Budapest100-oldal a Vörös Sün házé (Hess András tér 3.), nem a Hiltoné;;
+relation;22333311;budapest100_url;-;kezi;Független ellenőrzés 2026-11-21 (forrás-párosítás): a Budapest100-oldal a Vörös Sün házé (Hess András tér 3.), nem a Hiltoné;;
+relation;22333311;budapest100_kep;-;kezi;Független ellenőrzés 2026-11-21 (forrás-párosítás): a Budapest100-oldal a Vörös Sün házé (Hess András tér 3.), nem a Hiltoné;;
+relation;22333311;budapest100_foto;-;kezi;Független ellenőrzés 2026-11-21 (forrás-párosítás): a Budapest100-oldal a Vörös Sün házé (Hess András tér 3.), nem a Hiltoné;;
 way;258360795;budapest100_url;-;kezi;Független ellenőrzés 2026-11-21 (forrás-párosítás): a Budapest100-oldal a szomszéd telké (Országház u. 30–32.), a Régi Országház a 28.;;
 way;258360795;budapest100_kep;-;kezi;Független ellenőrzés 2026-11-21 (forrás-párosítás): a Budapest100-oldal a szomszéd telké (Országház u. 30–32.), a Régi Országház a 28.;;
 way;258360795;budapest100_foto;-;kezi;Független ellenőrzés 2026-11-21 (forrás-párosítás): a Budapest100-oldal a szomszéd telké (Országház u. 30–32.), a Régi Országház a 28.;;
@@ -4821,11 +4821,11 @@ way;25226452;ev;1910;kezi;Független ellenőrzés 2026-11-21 (forrás-párosít�
 way;1123090876;ev;-;kezi;Független ellenőrzés 2026-11-21 (forrás-párosítás): a 2019 a Nemzeti Táncszínház megnyitása a régi Ganz-csarnokban (felújítás), nem az építés éve;;
 way;251873279;ev;-;kezi;Független ellenőrzés 2026-11-21 (forrás-párosítás): AKG iskola: több mint 100 éves épület, a 2018 a felújítás éve (Építészfórum);;
 way;390789064;nev;Ferencesek templomának romjai;kezi;oeny;;
-relation;12238436;ev;1972;kezi;wiki;;
-relation;12238436;tervezo;Czeglédi István;kezi;wiki;;
-relation;12238436;nev;Legyező;kezi;wiki;;
-relation;12238436;wikipedia;hu:Széll Kálmán tér;kezi;wiki;;
-relation;12238436;kepek_linkek;"1972 – UVATERV | https://fortepan.download/file/fortepan-eu/2560/fortepan_99543.jpg
+way;487173839;ev;1972;kezi;wiki;;
+way;487173839;tervezo;Czeglédi István;kezi;wiki;;
+way;487173839;nev;Legyező;kezi;wiki;;
+way;487173839;wikipedia;hu:Széll Kálmán tér;kezi;wiki;;
+way;487173839;kepek_linkek;"1972 – UVATERV | https://fortepan.download/file/fortepan-eu/2560/fortepan_99543.jpg
 1973 – UVATERV | https://fortepan.download/file/fortepan-eu/2560/fortepan_99310.jpg";kezi;wiki;;
 way;1504148284;magassag;30;kezi;wiki;;
 way;821649379;ev;1995;kezi;Felhasználói javaslat #1 (2026-11-23);;
@@ -5431,3 +5431,32 @@ way;313210726;about;Telekalakítás után lakóparkszerű beépítés két háro
 relation;3461465;ev;1891;kezi;Felhasználói javaslat #199 (2026-12-05);;
 relation;3461465;tervezo;Hosztalek Károly;kezi;Felhasználói javaslat #199 (2026-12-05);;
 relation;3461465;about;1890/91-ben Kerska (Kerschka) József és neje megrendelésére Hosztalek Károly tervezte és építette kétemeletes eklektikus lakóház a Nefelejcs utca (Nefelejcs u. 52.) sarkán.;kezi;Felhasználói javaslat #199 (2026-12-05);;
+way;111312443;ev;1933;kezi;"Felhasználói javaslat #67 (2026-11-29); a megadott érték: 1929-1933";;
+way;111312443;about;Neobarokk, feszített ívű templom. Csillagtelep temploma, közadakozásból épült.;kezi;Felhasználói javaslat #67 (2026-11-29);;
+way;111312443;linkek;https://csepel2plebania.hu/;kezi;Felhasználói javaslat #67 (2026-11-29);;
+way;1586957699;ev;1944;kezi;"Felhasználói javaslat #68 (2026-11-29); a megadott érték: 1933-1944";;
+way;1586957699;about;"A plébánia épületét 1933 és 1944 között építették. Később négy 1000 kg-os bomba találta telibe; az óvóhelyen tartózkodó 27 ember épségben jött elő a romok alól.";kezi;Felhasználói javaslat #68 (2026-11-29);;
+way;1586957699;linkek;https://csepel2plebania.hu/plebania.php;kezi;Felhasználói javaslat #68 (2026-11-29);;
+relation;937004;ev;1820;kezi;Átkötve a megszűnt OSM-elemről (60242224), 2026-12-07;;
+relation;937004;tervezo;Brein Ignác;kezi;Átkötve a megszűnt OSM-elemről (60242224), 2026-12-07;;
+relation;22437033;ev;1840;kezi;Átkötve a megszűnt OSM-elemről (297286358), 2026-12-07;;
+way;35069971;ev;1882;kezi;Átkötve a megszűnt OSM-elemről (1961750), 2026-12-07;;
+way;35069971;tervezo;Steindl Imre;kezi;Átkötve a megszűnt OSM-elemről (1961750), 2026-12-07;;
+relation;21994537;nev;Brandstaedter/Brandstädter-bérház;kezi;Átkötve a megszűnt OSM-elemről (258477524), 2026-12-07;;
+relation;21994537;ev;1906;kezi;Átkötve a megszűnt OSM-elemről (258477524), 2026-12-07;;
+relation;21994537;tervezo;Kiss Géza;kezi;Átkötve a megszűnt OSM-elemről (258477524), 2026-12-07;;
+way;112448841;nev;Budapesti Dr. Manninger Jenő Baleseti Központ;kezi;Átkötve a megszűnt OSM-elemről (83180483), 2026-12-07;;
+way;112448841;ev;1936;kezi;Átkötve a megszűnt OSM-elemről (83180483), 2026-12-07;;
+way;239212544;ev;1868;kezi;Átkötve a megszűnt OSM-elemről (19423550), 2026-12-07;;
+way;1576439086;nev;Magyar Képzőművészeti Egyetem;kezi;Átkötve a megszűnt OSM-elemről (3470782), 2026-12-07;;
+way;1576439086;wikipedia;hu:Magyar Képzőművészeti Egyetem|hu:Budapest Bábszínház;kezi;Átkötve a megszűnt OSM-elemről (3470782), 2026-12-07;;
+relation;22320241;nev;Táncsics Mihály Általános Iskola és Gimnázium;kezi;Átkötve a megszűnt OSM-elemről (226232891), 2026-12-07;;
+relation;22320241;ev;1921;kezi;Átkötve a megszűnt OSM-elemről (226232891), 2026-12-07;;
+relation;22320242;nev;Rácz Aladár Zeneiskola;kezi;Átkötve a megszűnt OSM-elemről (226232893), 2026-12-07;;
+relation;22180103;ev;1977;kezi;Átkötve a megszűnt OSM-elemről (129107600), 2026-12-07;;
+relation;22437057;about;2009-ben átalakították Dévényi Tamás tervei szerint.;kezi;A tulajdonos pontosítása 2026-12-07: 1906 az építés, 2009 átalakítás;;
+way;379070846;ev;1400;kezi;A tulajdonos adata 2026-12-07;;
+way;379070846;linkek;"https://budavar.abtk.hu/hu/utcak-terek-epuletek/hess-andras-ter/hess-andras-ter-1-2-helyen-szent-miklos-domonkos-kolostor.html
+https://lechnerkozpont.hu/cikk/szalloda-muemleki-konzervalassal";kezi;A tulajdonos adata 2026-12-07;;
+way;379070846;tervezo;-;kezi;Középkori torony, nem a szálloda tervezői;;
+way;379070846;about;A XV. század elején épült.;kezi;A tulajdonos adata 2026-12-07;;

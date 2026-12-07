@@ -5,7 +5,7 @@ Run (in the project folder):       py build_tiles.py          (the inner city)
                                    py build_tiles.py varos     (the whole city -> terkep3d/data_varos/)
 City-mode input: data/varos/epuletek_vegleges.geojson, data/varos/viz_zold.json (budapest_pbf.py),
                  data/varos/commons_kepek.json; requirements: at least 4 GB of free memory, 15-40 minutes.
-The city 3D view: http://localhost:8000/terkep3d/?adat=varos
+The city 3D view: http://localhost:8000/terkep3d/
 
 Uses only the Python standard library.
 

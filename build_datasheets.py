@@ -29,15 +29,22 @@ def table_read():
         print(f"  Nincs {TABLE}: a meghatározó építészek a régi lista szerint maradnak.")
         return {}
     z = zipfile.ZipFile(TABLE)
-    ss = ["".join(t.text or "" for t in si.iter("{%s}t" % NS["m"])) for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", NS)]
+    text = lambda el: "".join(t.text or "" for t in el.iter("{%s}t" % NS["m"]))
+    # Excel stores the texts in a shared table, other tools write them into the cells (inlineStr): both are read
+    ss = ([text(si) for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", NS)]
+          if "xl/sharedStrings.xml" in z.namelist() else [])
     out = {}
     for row in ET.fromstring(z.read("xl/worksheets/sheet1.xml")).iter("{%s}row" % NS["m"]):
         v = {}
         for c in row.findall("m:c", NS):
+            col = re.match(r"[A-Z]+", c.get("r")).group(0)
+            if c.get("t") == "inlineStr":
+                v[col] = text(c)
+                continue
             x = c.find("m:v", NS)
             if x is None:
                 continue
-            v[re.match(r"[A-Z]+", c.get("r")).group(0)] = ss[int(x.text)] if c.get("t") == "s" else x.text
+            v[col] = ss[int(x.text)] if c.get("t") == "s" else x.text
         name_ = (v.get("B") or "").strip()
         if not name_ or name_ in ("Stílus", "#"):
             continue

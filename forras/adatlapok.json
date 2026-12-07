@@ -99,7 +99,7 @@
     }
    ]
   },
-  "relation/20593058": {
+  "way/443384185": {
    "kepmappa": "szent-istvan-bazilika",
    "szoveg": "A Szent István-bazilika építése 1851-ben kezdődött Hild József klasszicista tervei szerint, és 54 évig tartott. Hild halála (1867) után Ybl Miklós vette át a munkát, és neoreneszánsz irányba módosította a terveket; a kupola összeomlása miatt az elkészült részek egy részét el kellett bontani, és az építést alapjaitól újra kellett kezdeni. A templomot Kauser József fejezte be, 1905-ben szentelték fel. Magassága 96 méter, ugyanannyi, mint az Országházé; a két épület Budapest legmagasabb épülete. Hossza 87,4, szélessége 55 méter.\nA bazilika Szent István királyról kapta a nevét, mumifikálódott jobb kezét ereklyetartóban őrzik itt. XI. Piusz pápa 1931-ben bazilikai rangra emelte; 1938 májusában itt rendezték a 34. Nemzetközi Eucharisztikus Kongresszust. A második világháborúban súlyosan megsérült, pincéje sok menekültnek és a Magyar Országos Levéltár egy részének adott menedéket.",
    "forrasok": [
@@ -589,7 +589,7 @@
    },
    {
     "nev": "Szent István-bazilika",
-    "azon": "relation/20593058"
+    "azon": "way/443384185"
    },
    {
     "nev": "Pesti Vármegyeháza",
