@@ -1889,6 +1889,7 @@ const ABOUT_HTML = {
 <li>Magasságok: OpenStreetMap, EUBUCCO, kerületi szabályozási tervek, műemléki adatok, kézi javítások. Ha nincs adat, 15 m az alapérték.</li>
 <li>Domborzat: NASA SRTM.</li>
 <li>Építési évek, műemlékek, tervezők: E-Örökség, Budapest100, Budapest Legendák, Építészfórum, Lechner Tudásközpont, Wikipédia és kézi kutatás, kerületi Településképi Arculati Kézikönyvek és Értékkataszterek, Központi Statisztikai Hivatal adatai; a kézi adatbevitelhez archív fotók.</li>
+<li>A becslés pontosítása archív légifotók alapján (1968, 1992). Forrás: Lechner Nonprofit Kft.</li>
 <li>Képek: Wikidata, Wikipédia, Wikimedia Commons; E-Örökség, Budapest100, Budapest Legendák, Építészfórum. Minden kép az eredeti tárhelyről töltődik be, és feltünteti szerzőjét és licencét.</li>
 <li>Leírások: Wikipédia, AI generált tartalom.</li>
 <li>Adatletöltés ideje: 2026. november.</li>
@@ -1921,6 +1922,7 @@ const ABOUT_HTML = {
 <li>Heights: OpenStreetMap, EUBUCCO, district zoning plans, monument data, manual corrections. 15 m by default where nothing is known.</li>
 <li>Terrain: NASA SRTM.</li>
 <li>Years, monuments, architects: E-Örökség, Budapest100, Budapest Legendák, Építészfórum, Lechner Knowledge Centre, Wikipedia and manual research, district townscape manuals and heritage registers, Hungarian Central Statistical Office (KSH) data; archive photographs for manual data entry.</li>
+<li>Estimates refined with archive aerial photographs (1968, 1992). Source: Lechner Nonprofit Kft.</li>
 <li>Photos: Wikidata, Wikipedia, Wikimedia Commons; E-Örökség, Budapest100, Budapest Legendák, Építészfórum. Each photo loads from its original host and credits its author and licence.</li>
 <li>Texts: Wikipedia, AI-generated content.</li>
 <li>Data downloaded: November 2026.</li>

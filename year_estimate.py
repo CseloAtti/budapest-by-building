@@ -1103,8 +1103,13 @@ def approximate_labels(ep):
 def approximate_ranges(ep):
     """City mode: approximate data spanning several eras ('1920-1930-as évek' i.e. 1920s-30s, 'XIX. század' i.e. 19th century) also narrows the estimate: the grey building's
     probability is restricted to the eras in the range (data falling into a single era becomes a label, see kozelito_cimkek).
-    With several sources, the intersection of the ranges; if the intersection is empty, the data are ignored. Returns: {index: (eras, text)}."""
+    With several sources, the intersection of the ranges; if the intersection is empty, the data are ignored. Returns: {index: (eras, text)}.
+    forras/becsles_also_korlat.csv (same columns) holds lower bounds read off aerial photos ("the plot was still empty"): they limit only
+    the estimate, so the file is not a *_kozelito.csv and nothing from it appears on the card."""
     roads = sorted(DATA.glob("*_kozelito.csv")) if CITY else []
+    bounds = ROOT / "forras" / "becsles_also_korlat.csv"
+    if CITY and bounds.exists():
+        roads.append(bounds)
     if not roads:
         return {}
     idx = {e["kulcs"]: i for i, e in enumerate(ep)}

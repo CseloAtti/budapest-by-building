@@ -178,7 +178,6 @@ def main():
 
     # 4. cache headers (Cloudflare)
     (OUT / "_headers").write_text(
-        "/data_varos/*\n  Cache-Control: public, max-age=86400\n"
         "/vendor/*\n  Cache-Control: public, max-age=604800\n"
         "/kepek/*\n  Cache-Control: public, max-age=604800\n"
         "/arculat/*\n  Cache-Control: public, max-age=604800\n"
@@ -186,7 +185,10 @@ def main():
         "/explore/*\n  Cache-Control: public, max-age=3600\n"
         "/*.js\n  Cache-Control: public, max-age=3600\n"
         "/*.json\n  Cache-Control: public, max-age=3600\n"
-        "/*.css\n  Cache-Control: public, max-age=3600\n", encoding="utf-8")
+        "/*.css\n  Cache-Control: public, max-age=3600\n"
+        # last on purpose: the map data is revalidated on every visit (ETag -> 304 if unchanged), so colours and cards never come
+        # from different releases; "! Cache-Control" drops what the /*.json rule above adds to the same files
+        "/data_varos/*\n  ! Cache-Control\n  Cache-Control: public, max-age=0, must-revalidate\n", encoding="utf-8")
 
     # 5. check
     files = [p for p in OUT.rglob("*") if p.is_file()]
