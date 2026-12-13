@@ -410,7 +410,7 @@ const VERT = /* glsl */`
   uniform float uPickOn;
   out vec3 vColor;
   out vec3 vWorld;
-  out float vGid;
+  flat out float vGid;   // flat: an interpolated id could come out a hair below the integer and the picked id would be off by one (neighbour)
   out float vRel;
 
   vec3 floorsRamp(float f) {
@@ -470,12 +470,12 @@ const FRAG = /* glsl */`
   uniform vec2 uFog;
   in vec3 vColor;
   in vec3 vWorld;
-  in float vGid;
+  flat in float vGid;
   in float vRel;
   out vec4 outColor;
   void main() {
     #ifdef PICK
-      float id = vGid + 1.0;
+      float id = floor(vGid + 1.5);
       outColor = vec4(mod(id, 256.0), mod(floor(id / 256.0), 256.0), floor(id / 65536.0), 255.0) / 255.0;
     #else
       vec3 n = normalize(cross(dFdx(vWorld), dFdy(vWorld)));
@@ -693,7 +693,19 @@ const emlektablaHtml = p => {
   // the plaque may be attached to any part of a multi-part building: the own id plus the ids in the parts list ("way 123: ...")
   const kulcsok = new Set([(p.osm_tipus || 'way') + '/' + p.id]);
   String(p.csoport_reszek || '').split('\n').forEach(sor => { const m = /^(way|relation|node) (\d+):/.exec(sor); if (m) kulcsok.add(m[1] + '/' + m[2]); });
-  const lista = [...kulcsok].flatMap(k => emlektablak[k] || []);
+  // The same physical plaque (same Commons file / same Köztérkép page) can come as several entries (one per person on it): shown once, the names joined.
+  const lista = [], lattuk = new Map();
+  const tiszta = s => String(s || '').replace(/[,\s]+$/, '');
+  const unio = (a, b) => [...(a || []), ...(b || []).filter(x => !(a || []).some(y => y[0] === x[0]))];
+  [...kulcsok].flatMap(k => emlektablak[k] || []).forEach(e => {
+    const kulcs = e.f ? 'f:' + e.f : e.q ? 'q:' + e.q : '', van = kulcs && lattuk.get(kulcs);
+    if (!van) { const m = { ...e }; lista.push(m); if (kulcs) lattuk.set(kulcs, m); return; }
+    const reszek = tiszta(e.t).split(/\s+és\s+/);
+    if (!reszek.every(x => van.t.includes(x))) van.t = tiszta(van.t) + ' és ' + tiszta(e.t);
+    if (e.tl || van.tl) van.tl = unio(van.tl, e.tl);
+    if (e.kl || van.kl) van.kl = unio(van.kl, e.kl);
+    van.k = van.k || e.k; van.kt = van.kt || e.kt;
+  });
   if (!lista.length) return '';
   const en = NYELV === 'en';
   const wikiUrl = c => 'https://hu.wikipedia.org/wiki/' + encodeURIComponent(c.replace(/ /g, '_'));
@@ -1416,7 +1428,9 @@ const archFoldGyorsitotar = new Map();
 const archFoldC = x => { let v = archFoldGyorsitotar.get(x); if (v === undefined) { v = archFold(x); archFoldGyorsitotar.set(x, v); } return v; };
 function archHalmaz(e) {
   const idx = archGidIndex(), halmaz = new Set(), nevek = archNevek(e);
-  for (const k of e.e) { const g = idx.get(k); if (g) g.forEach(x => halmaz.add(x)); }
+  // A house on the `e` list is dropped when its Designer field is filled in but does not contain this architect (e.g. a manual correction replaced the designer).
+  const ellentmond = p => !!(p && p.tervezo && nevek.length && !nevek.some(n => archFoldC(p.tervezo).includes(n)));
+  for (const k of e.e) { const g = idx.get(k); if (g) g.forEach(x => { if (!ellentmond(epuletek[x])) halmaz.add(x); }); }
   if (nevek.length) epuletek.forEach((p, gid) => {
     if (!p || p.hid || !p.tervezo || halmaz.has(gid)) return;
     const tv = archFoldC(p.tervezo);
@@ -1889,7 +1903,7 @@ const ABOUT_HTML = {
 <li>Magasságok: OpenStreetMap, EUBUCCO, kerületi szabályozási tervek, műemléki adatok, kézi javítások. Ha nincs adat, 15 m az alapérték.</li>
 <li>Domborzat: NASA SRTM.</li>
 <li>Építési évek, műemlékek, tervezők: E-Örökség, Budapest100, Budapest Legendák, Építészfórum, Lechner Tudásközpont, Wikipédia és kézi kutatás, kerületi Településképi Arculati Kézikönyvek és Értékkataszterek, Központi Statisztikai Hivatal adatai; a kézi adatbevitelhez archív fotók.</li>
-<li>A becslés pontosítása archív légifotók alapján (1968, 1992). Forrás: Lechner Nonprofit Kft.</li>
+<li>A becslés pontosítása archív légifotók alapján (1968, 1990–1992). Forrás: Lechner Nonprofit Kft.</li>
 <li>Képek: Wikidata, Wikipédia, Wikimedia Commons; E-Örökség, Budapest100, Budapest Legendák, Építészfórum. Minden kép az eredeti tárhelyről töltődik be, és feltünteti szerzőjét és licencét.</li>
 <li>Leírások: Wikipédia, AI generált tartalom.</li>
 <li>Adatletöltés ideje: 2026. november.</li>
@@ -1922,7 +1936,7 @@ const ABOUT_HTML = {
 <li>Heights: OpenStreetMap, EUBUCCO, district zoning plans, monument data, manual corrections. 15 m by default where nothing is known.</li>
 <li>Terrain: NASA SRTM.</li>
 <li>Years, monuments, architects: E-Örökség, Budapest100, Budapest Legendák, Építészfórum, Lechner Knowledge Centre, Wikipedia and manual research, district townscape manuals and heritage registers, Hungarian Central Statistical Office (KSH) data; archive photographs for manual data entry.</li>
-<li>Estimates refined with archive aerial photographs (1968, 1992). Source: Lechner Nonprofit Kft.</li>
+<li>Estimates refined with archive aerial photographs (1968, 1990–1992). Source: Lechner Nonprofit Kft.</li>
 <li>Photos: Wikidata, Wikipedia, Wikimedia Commons; E-Örökség, Budapest100, Budapest Legendák, Építészfórum. Each photo loads from its original host and credits its author and licence.</li>
 <li>Texts: Wikipedia, AI-generated content.</li>
 <li>Data downloaded: November 2026.</li>

@@ -7,7 +7,7 @@ elem;way;1344529658;;way;686238816;igen;"kisebb (174 m²) teljesen a nagyobbon b
 gyuru;relation;12528353;5;relation;12528353;igen;azonos elem egymásba ágyazott körvonala (29 m² a 1580 m²-ben)
 elem;way;123288427;;way;788866395;igen;"azonos alakú, kétszer berajzolva; apartments→yes"
 elem;way;927289205;;way;328473821;igen;"kisebb (21 m²) teljesen a nagyobbon belül (293 m²) – ellenőrizendő: ha tényleg külön épület, hagyd üresen; yes→church"
-elem;way;852697070;;way;852697071;igen;"kisebb (244 m²) teljesen a nagyobbon belül (1231 m²) – ellenőrizendő: ha tényleg külön épület, hagyd üresen; yes→yes"
+elem;way;852697070;;way;852697071;;"kisebb (244 m²) teljesen a nagyobbon belül (1231 m²) – ellenőrizendő: ha tényleg külön épület, hagyd üresen; yes→yes"
 elem;way;559577347;;way;316980526;;"kisebb (570 m²) teljesen a nagyobbon belül (8810 m²) – ellenőrizendő: ha tényleg külön épület, hagyd üresen; commercial→warehouse"
 elem;way;1495874197;;way;1344529662;;"kisebb (244 m²) teljesen a nagyobbon belül (844 m²) – ellenőrizendő: ha tényleg külön épület, hagyd üresen; yes→yes"
 elem;way;249666070;;way;852697071;;"kisebb (987 m²) teljesen a nagyobbon belül (1231 m²) – ellenőrizendő: ha tényleg külön épület, hagyd üresen; office→yes"

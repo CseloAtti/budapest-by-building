@@ -119,7 +119,10 @@ def main():
         b = book.get(serial_no)
         remark = f"E-Örökség, törzsszám {serial_no}, kézi párosítás"
         rows_out = [("muemlek_torzsszam", serial_no, "oeny")]
-        for az in id_.get(serial_no, [])[:3]:
+        ids_ = id_.get(serial_no, [])
+        if not ids_ and re.search(r"/monument/(\d+)", r.get("oeny_oldal") or ""):          # monument missing from the PDFs: the sheet id comes from the link
+            ids_ = [int(re.search(r"/monument/(\d+)", r["oeny_oldal"]).group(1))]
+        for az in ids_[:3]:
             rows_out.append(("oeny_azonosito", az, "oeny"))
         if b:
             rows_out += [("vedettseg", b["vedettseg"], "muemlek"), ("muemlek_hrsz", b["hrsz"], "muemlek"), ("stilus", b["stilus"], "muemlek")]
