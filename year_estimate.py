@@ -21,6 +21,7 @@ What does it do?
 For the whole city:   py year_estimate.py varos
   Input:   data/varos/epuletek_vegleges.geojson, data/varos/osm_cimek.csv, forras/varosfejlodes.json,
            forras/varosfejlodes_kerulet.json (district zones, with street lists), data/varos/ertekleltar_kozelito.csv
+           data/varos/wsf.csv (optional, facts_wsf.py: satellite signal of construction after 2016)
   Output:  data/varos/ev_becsles.csv, ev_becsles_jelentes.md, ev_becsles_munkalista.csv
   In city mode the street and the zone refer to the (district, street name) pair, the neighbour radius is larger (400 m),
   and the "1930s"-type data of the heritage inventories (if they fall into a single era) also count as labels (all data/varos/*_kozelito.csv) -
@@ -103,6 +104,11 @@ SHAPE_WEIGHT = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]      # multiplier of the shape evi
 GLOBAL_MIXING = 0.1
 GH = {"min_m2": 300.0, "suly": 0.7, "eps": 0.05, "max": 5.0, "utolso": 0.03}   # GHSL evidence (forras/becsles_gyuru.json: "ghsl")
 GHSL_STAT = Counter()
+# WSF Tracker satellite evidence (facts_wsf.py): a building counts as "newly built since 2017" if at least min_share of its footprint
+# first turned built-up at index >= min_idx; the odds of the "2011-" era are then multiplied by lr. Measured on known buildings:
+# about 15-20% of the new ones and 0.3-0.7% of the old ones are flagged (lr is set below that ratio). No signal = no information.
+WSF = {"min_share": 0.8, "min_idx": 3, "lr": 20.0}
+WSF_ERA = 6
 CENTER = (47.4979, 19.0540)
 PRIORITY_TYPES = {}
 PUBLIC_BUILDING = {"school", "kindergarten", "university", "college", "hospital", "church", "chapel", "cathedral", "public",
@@ -1073,6 +1079,28 @@ def read_ghsl(ep):
     return count_
 
 
+def read_wsf(ep):
+    """data/varos/wsf.csv (facts_wsf.py): sets e['wsf_uj'] on the buildings with a strong new-construction signal. Returns their number."""
+    path_ = DATA / "wsf.csv"
+    if not CITY or not path_.exists():
+        return 0
+    idx = {e["kulcs"]: e for e in ep}
+    count_ = 0
+    for r in csv.DictReader(open(path_, encoding="utf-8-sig"), delimiter=";"):
+        e = idx.get((r["osm_tipus"], int(r["id"])))
+        if e is not None and float(r["uj_arany"]) >= WSF["min_share"] and int(r["elso_idx"]) >= WSF["min_idx"]:
+            e["wsf_uj"] = True
+            count_ += 1
+    return count_
+
+
+def apply_wsf(p, lr):
+    """Multiplies the odds of the newest era by lr; an era already excluded (probability 0) stays excluded."""
+    v = [x * lr if c == WSF_ERA else x for c, x in enumerate(p)]
+    s = sum(v)
+    return [x / s for x in v] if s > 0 else list(p)
+
+
 def approximate_labels(ep):
     """City mode: the approximate era data of the heritage inventories ('the 1930s') counts as a label if the range
     falls into a single era and the building has no exact year. Returns: {index: text}."""
@@ -1242,6 +1270,10 @@ def main():
     gdb = read_ghsl(ep)
     if CITY:
         print(f"GHSL-bizonyíték: {gdb} épületnél ({dict(GHSL_STAT)})")
+    wsf_count = read_wsf(ep)
+    if CITY:
+        print(f"WSF műholdas jelzés (2017 utáni beépülés): {wsf_count} épületnél" if (DATA / "wsf.csv").exists()
+              else "Figyelem: nincs data/varos/wsf.csv (futtasd: py facts_wsf.py) - a műholdas jelzés nélkül fut.")
     if CITY:
         print(f"Címkézett épület: {sum(1 for e in ep if e['kor'] is not None)} (ebből közelítő, értékleltárból: {len(soft)})")
     zones = read_zones()
@@ -1403,12 +1435,15 @@ def main():
     panel_count = 0
     if CITY:
         for i in grey:                               # panel type: only the Kadar era
-            if ep[i].get("etipus") == "panel":
+            if ep[i].get("etipus") == "panel" and not ep[i].get("wsf_uj"):      # a block that has just appeared is not a Kadar-era one
                 v = [x if c in PANEL_ERAS else 0.0 for c, x in enumerate(PP[i])]
                 t_ = sum(v)
                 PP[i] = [x / t_ for x in v] if t_ > 0 else [1.0 / len(PANEL_ERAS) if c in PANEL_ERAS else 0.0 for c in range(K)]
                 panel_count += 1
         print(f"Panel típus: csak a Kádár-korszak {panel_count} szürke épületnél")
+    wsf_grey = [i for i in grey if ep[i].get("wsf_uj")]
+    for i in wsf_grey:
+        PP[i] = apply_wsf(PP[i], WSF["lr"])
     ksh_result, ksh_diag, ksh_text = {}, [], ""
     if CITY and FIT_KSH:
         ksh = read_ksh()
@@ -1459,6 +1494,8 @@ def main():
             reason += f"; rajzolt zóna: {PZ_LIST[ep[i]['pz']]['nev']} ({PZ_LIST[ep[i]['pz']]['tol']}–{PZ_LIST[ep[i]['pz']]['ig']})" + (" – zónahatár érvényes" if zone_banned(ep[i]) else "")
         if ep[i]["utca"] and zones.get(ep[i]["utca"]):
             reason += f"; zóna: {zones[ep[i]['utca']][0]}"
+        if ep[i].get("wsf_uj"):
+            reason += "; műholdas adat (WSF): 2017 után beépült"
         if i in near_sign:
             reason += f"; forrásadat (közelítő): {near_sign[i]}"
         filter_result.append((i, p, top, certainty, ent, all_neighbor_60 - repeat_neighbor_60, reason))
@@ -1602,6 +1639,11 @@ def main():
                          f"{pct(mass / len(sz)) if sz else '–'} | {pct(good / len(sz)) if sz else '–'} |")
             if total_n:
                 s.append(f"\nÖsszesen {total_n} szürke épület: átlagos becslési tömeg a megadott években **{pct(total_t / total_n)}**.\n")
+    if wsf_grey:
+        final = Counter(top for i, _, top, *_ in filter_result if ep[i].get("wsf_uj"))
+        s.append(f"\n## Műholdas jelzés (WSF Tracker)\n\n{len(wsf_grey)} szürke épületnél jelzi, hogy 2017 után épült be a telke; "
+                 f"ezeknél a 2011-től korszak esélyét {WSF['lr']:.0f}-szorosára vesszük. A KSH-illesztés után közülük "
+                 f"{final[WSF_ERA]} kapott 2011-től korszakot. A fenti pontossági mérésben ez a jelzés nincs benne.\n")
     if ksh_text:
         s.append(ksh_text)
     if cluster_res or cluster_count:

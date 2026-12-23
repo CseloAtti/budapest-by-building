@@ -34,4 +34,7 @@ git_tisztitas.bat
 
 # large video files (GitHub rejects files over 100 MB)
 video/
+
+# generated review sheet of fortepan_images.py
+fortepan_ellenorzes.html
 *.mp4

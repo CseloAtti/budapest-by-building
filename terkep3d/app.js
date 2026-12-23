@@ -963,7 +963,7 @@ const kepUrl = p => (/^https:\/\/[^\s"'<>]+$/i.test(p.kep_url || '') && !p.kep_u
 const nincsKep = p => String(p.commons_kep || '').trim().toLowerCase() === 'nincs';   // manually disabled photo: commons_kep = nincs
 const kepLehet = p => !nincsKep(p) && !!(p.kep || kepUrl(p) || keziCommonsFajl(p) || p.hid || bp100Kep(p) || legendaKep(p) || oenyAzonositok(p).length || /^Q\d+$/.test(p.wikidata_id || '') || wikiCikkek(p).length);
 const commonsFajl = j => {
-  const m = /\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/.exec((j && j.originalimage && j.originalimage.source) || '');
+  const m = /\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/.exec((j && j.originalimage && j.originalimage.source) || '');
   return m ? decodeURIComponent(m[1]) : null;
 };
 const bp100Kep = p => (p.budapest100_kep && /^https:\/\/([a-z0-9-]+\.)*budapest100\.hu\//i.test(p.budapest100_kep)
@@ -1902,6 +1902,7 @@ const ABOUT_HTML = {
 <li>Épületek, körvonalak, címek: OpenStreetMap (ODbL).</li>
 <li>Magasságok: OpenStreetMap, EUBUCCO, kerületi szabályozási tervek, műemléki adatok, kézi javítások. Ha nincs adat, 15 m az alapérték.</li>
 <li>Domborzat: NASA SRTM.</li>
+<li>A becslés pontosítása 2016 utáni műholdas beépítettségi adatokkal: <a href="https://doi.org/10.5281/zenodo.20424537" target="_blank" rel="noopener">World Settlement Footprint Tracker</a> (MindEarth / DLR, CC BY 4.0).</li>
 <li>Építési évek, műemlékek, tervezők: E-Örökség, Budapest100, Budapest Legendák, Építészfórum, Lechner Tudásközpont, Wikipédia és kézi kutatás, kerületi Településképi Arculati Kézikönyvek és Értékkataszterek, Központi Statisztikai Hivatal adatai; a kézi adatbevitelhez archív fotók.</li>
 <li>A becslés pontosítása archív légifotók alapján (1968, 1990–1992). Forrás: Lechner Nonprofit Kft.</li>
 <li>Képek: Wikidata, Wikipédia, Wikimedia Commons; E-Örökség, Budapest100, Budapest Legendák, Építészfórum. Minden kép az eredeti tárhelyről töltődik be, és feltünteti szerzőjét és licencét.</li>
@@ -1935,6 +1936,7 @@ const ABOUT_HTML = {
 <li>Buildings, outlines, addresses: OpenStreetMap (ODbL).</li>
 <li>Heights: OpenStreetMap, EUBUCCO, district zoning plans, monument data, manual corrections. 15 m by default where nothing is known.</li>
 <li>Terrain: NASA SRTM.</li>
+<li>Estimates refined with satellite built-up data since 2016: <a href="https://doi.org/10.5281/zenodo.20424537" target="_blank" rel="noopener">World Settlement Footprint Tracker</a> (MindEarth / DLR, CC BY 4.0).</li>
 <li>Years, monuments, architects: E-Örökség, Budapest100, Budapest Legendák, Építészfórum, Lechner Knowledge Centre, Wikipedia and manual research, district townscape manuals and heritage registers, Hungarian Central Statistical Office (KSH) data; archive photographs for manual data entry.</li>
 <li>Estimates refined with archive aerial photographs (1968, 1990–1992). Source: Lechner Nonprofit Kft.</li>
 <li>Photos: Wikidata, Wikipedia, Wikimedia Commons; E-Örökség, Budapest100, Budapest Legendák, Építészfórum. Each photo loads from its original host and credits its author and licence.</li>

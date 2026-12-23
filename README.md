@@ -34,7 +34,7 @@ Only a small part of Budapest's buildings (about 3%) has a documented constructi
 
 ## Data sources
 
-Building footprints: [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Building heights: OpenStreetMap, [EUBUCCO](https://eubucco.com) (largely a machine-learning estimate, roughly ±4 m), district zoning plans, heritage records and manual corrections; where no data exists, a default of 15 m is used. Heritage information: Hungarian national heritage register (E-Örökség). Texts and links: Wikipedia, Wikidata; images: Wikimedia Commons (each image carries its own licence and author credit). Terrain: NASA SRTM.
+Building footprints: [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Building heights: OpenStreetMap, [EUBUCCO](https://eubucco.com) (largely a machine-learning estimate, roughly ±4 m), district zoning plans, heritage records and manual corrections; where no data exists, a default of 15 m is used. Heritage information: Hungarian national heritage register (E-Örökség). Texts and links: Wikipedia, Wikidata; images: Wikimedia Commons (each image carries its own licence and author credit). Terrain: NASA SRTM. Estimate refinement: [World Settlement Footprint Tracker](https://doi.org/10.5281/zenodo.20424537) (MindEarth / DLR, CC BY 4.0).
 
 The raw data downloads and third-party tables are **not** part of this repository; each source has its own terms.
 

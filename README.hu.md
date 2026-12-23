@@ -34,7 +34,7 @@ Budapest épületeinek csak kis részéhez (kb. 3%) van dokumentált építési 
 
 ## Adatforrások
 
-Az épületek körvonala: [OpenStreetMap](https://www.openstreetmap.org/copyright) közreműködők. Az épületmagasságok forrása: OpenStreetMap, [EUBUCCO](https://eubucco.com) (nagyrészt gépi tanulással becsült, kb. ±4 m pontossággal), kerületi szabályozási tervek, műemléki adatok és kézi javítások; ahol nincs adat, 15 m az alapérték. Védettségi adatok: országos műemléki nyilvántartás (E-Örökség). Szövegek és hivatkozások: Wikipédia, Wikidata; képek: Wikimedia Commons (minden kép saját licenccel és szerzői megjelöléssel). Domborzat: NASA SRTM.
+Az épületek körvonala: [OpenStreetMap](https://www.openstreetmap.org/copyright) közreműködők. Az épületmagasságok forrása: OpenStreetMap, [EUBUCCO](https://eubucco.com) (nagyrészt gépi tanulással becsült, kb. ±4 m pontossággal), kerületi szabályozási tervek, műemléki adatok és kézi javítások; ahol nincs adat, 15 m az alapérték. Védettségi adatok: országos műemléki nyilvántartás (E-Örökség). Szövegek és hivatkozások: Wikipédia, Wikidata; képek: Wikimedia Commons (minden kép saját licenccel és szerzői megjelöléssel). Domborzat: NASA SRTM. A becslés pontosítása: [World Settlement Footprint Tracker](https://doi.org/10.5281/zenodo.20424537) (MindEarth / DLR, CC BY 4.0).
 
 A nyers letöltések és a harmadik féltől származó táblázatok **nem** részei ennek a tárhelynek; mindegyik forrásnak saját feltételei vannak.
 

@@ -23,6 +23,8 @@ import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import fortepan_images
+
 PORT = 8000
 MANUAL = Path("forras/kezi_javitasok.csv")
 HEADER = ["osm_tipus", "id", "mezo", "ertek", "forras", "megjegyzes", "lat", "lon"]
@@ -905,7 +907,7 @@ def fortepan_data(url):
         return {"ok": False, "hiba": "Csak Fortepan képlinkből olvasható ki."}
     try:
         serial = json.dumps({"query": {"term": {"mid": int(m.group(1))}}, "size": 1}).encode()
-        request_ = urllib.request.Request("https://fortepan.hu/api/elastic/prod/media/_search", data=serial,
+        request_ = urllib.request.Request("https://fortepan.hu/api/elastic/media/_search", data=serial,
                                        headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (budapest-by-building szerkeszto)"})
         with urllib.request.urlopen(request_, timeout=12) as r:
             hit = json.loads(r.read(2_000_000).decode("utf-8", "replace"))["hits"]["hits"]
@@ -1011,7 +1013,7 @@ class Handler(SimpleHTTPRequestHandler):
             length = -1
         if length < 0:          # with a negative length the read would wait until the connection ends (the thread would hang)
             return self._json(400, {"ok": False, "hiba": "Hibás kérés."})
-        if length > (MAX_ZONE_SEARCH if self.path == "/api/zonak" else 20_000):
+        if length > (MAX_ZONE_SEARCH if self.path == "/api/zonak" else 200_000 if self.path == "/api/fortepan_dontes" else 20_000):
             return self._json(413, {"ok": False, "hiba": "Túl nagy kérés."})
         try:
             data_ = json.loads(self.rfile.read(length) or b"{}")
@@ -1033,6 +1035,11 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(200, {"ok": True, "db": len(clean["features"])})
         if self.path == "/api/zona_elvetett":
             count_, error_ = save_rejected(data_)
+            if error_:
+                return self._json(400, {"ok": False, "hiba": error_})
+            return self._json(200, {"ok": True, "db": count_})
+        if self.path == "/api/fortepan_dontes":      # the review sheet made by fortepan_images.py
+            count_, error_ = fortepan_images.save_decisions(data_)
             if error_:
                 return self._json(400, {"ok": False, "hiba": error_})
             return self._json(200, {"ok": True, "db": count_})

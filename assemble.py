@@ -1289,6 +1289,8 @@ def main():
         if k in manual_addresses:
             ft["properties"]["cim"] = manual_addresses[k]
             ft["properties"].pop("cim_tobb", None)
+    import fortepan_images
+    print(f"  jóváhagyott Fortepan-fotó: {fortepan_images.merge_approved(gj['features'])} épületen")
     zone_wiki_count = append_zone_wikipedia(gj["features"])
     zone_name_count = zone_name_assignment(gj["features"])
     print(f"  lakótelep-zóna neve: {zone_name_count} épületen")
